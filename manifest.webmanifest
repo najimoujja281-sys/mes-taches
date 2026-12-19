@@ -1,6 +1,6 @@
 {
-  "name": "Mes tâches",
-  "short_name": "Mes tâches",
+  "name": "Yajoura",
+  "short_name": "Yajoura",
   "description": "To-do list, habitudes et planning de la journée, sans connexion.",
   "start_url": "./",
   "scope": "./",

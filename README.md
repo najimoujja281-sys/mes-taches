@@ -1,4 +1,4 @@
-# Mes tâches
+# Yajoura
 
 To-do list, suivi d'habitudes et planning de la journée. Fonctionne sans connexion une fois installée.
 
