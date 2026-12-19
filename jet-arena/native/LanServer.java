@@ -273,7 +273,11 @@ public class LanServer {
 
     private void closed(Conn c) {
         if (c.isHost) {
-            if (host == c) host = null;
+            if (host == c) {
+                // l'hôte n'est plus là : la salle est fermée pour tout le monde
+                host = null;
+                for (Conn x : new ArrayList<>(clients.values())) x.closeSoon();
+            }
         } else if (clients.remove(c.id) != null) {
             Conn h = host;
             if (h != null) h.send(c.id + "|-");
