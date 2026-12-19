@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yajoura</title>
-<meta name="claude:search" content="Yajoura est une application de to-do list et de suivi d'habitudes quotidiennes qui fonctionne sans connexion, en français, arabe et anglais. On ajoute les tâches du jour, on coche les habitudes et on voit la progression en pourcentage, avec une grille mensuelle et des barres d'analyse comme un habit tracker. Un onglet Planning construit une journée type autour de l'emploi du temps des cours, exportable vers l'agenda du téléphone. Couleur principale et mode clair ou sombre au choix.">
+<meta name="claude:search" content="Yajoura est une application de to-do list, de suivi d'habitudes et de planning d'études qui fonctionne sans connexion, en français, arabe et anglais. On ajoute les tâches du jour avec heure, priorité, catégorie et note, on coche les habitudes et on suit ses statistiques. Un planning construit la journée autour de l'emploi du temps, des examens et des heures de prière, avec un minuteur Pomodoro et des rappels. Couleur principale et mode clair ou sombre au choix.">
 <meta name="theme-color" content="#ff4a1c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#120f0e);--ink:light-dark(#111,#f3eeeb);--mute:light-dark(#666,#a39b97);--line:light-dark(#e4e4e4,#2c2623);--soft:light-dark(#f4f4f4,#1d1917);--acc:#ff4a1c;--top:light-dark(#111,#000);--topink:#fff;--fb:"Instrument Sans","Cairo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fh:"Sofia Sans Condensed","Cairo","Arial Narrow",system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120f0e);--ink:light-dark(#111,#f3eeeb);--mute:light-dark(#666,#a39b97);--line:light-dark(#e4e4e4,#2c2623);--soft:light-dark(#f4f4f4,#1d1917);--acc:#ff4a1c;--top:light-dark(#111,#000);--topink:#fff;--fb:"Instrument Sans","Cairo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fh:"Sofia Sans Condensed","Cairo","Arial Narrow",system-ui,sans-serif;--fn:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[lang=ar]{--fb:"Cairo",system-ui,sans-serif;--fh:"Cairo",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -27,8 +27,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 [dir=rtl] .flip svg{transform:scaleX(-1)}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{background:var(--top);color:var(--topink)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px))}
+header{background:var(--top);color:var(--topink);padding-top:env(safe-area-inset-top,0px)}
 nav{display:flex;align-items:center;gap:8px;padding-block:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
 .brand svg{width:34px;height:34px;flex:none}
@@ -39,38 +39,49 @@ nav{display:flex;align-items:center;gap:8px;padding-block:12px;flex-wrap:wrap}
 .hero{padding-block:18px 0}
 .dnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dnav .lbl{font-size:17px;margin-inline-end:auto}
-.ib{background:#ffffff1a;border:0;color:#fff;min-width:44px;height:44px;border-radius:8px;display:inline-grid;place-items:center;padding:0 12px;font-weight:600}
+.ib{background:#ffffff1a;border:0;color:#fff;min-width:44px;height:44px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;font-weight:600}
 .ib svg{width:20px;height:20px}
 .pct{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-block:14px 18px}
-.pct .big{font-size:clamp(64px,14vw,132px);color:var(--acc);font-family:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;line-height:1.05}
+.pct .big{font-size:clamp(64px,14vw,132px);color:var(--acc);font-family:var(--fn);line-height:1.05}
 .pct p{margin:0 0 14px;color:#ccc;max-width:30ch}
+.pct .ib{margin:0 0 14px auto;background:var(--acc)}
 .meter{height:22px;background:#ffffff22;margin-inline:calc(-1 * max(16px,4vw))}
 .meter i{display:block;height:100%;background:var(--acc);transition:width .3s}
-main{padding-block:24px 60px}
+main{padding-block:24px calc(60px + env(safe-area-inset-bottom,0px))}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px}
 section h2{font-size:30px;margin-bottom:4px}
 .sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:12px;padding:10px 14px;margin-bottom:18px;background:var(--soft)}
+.strip b{color:var(--acc)}
+.strip span{flex:1}
+.strip .btn{min-height:40px}
 form.add{display:flex;gap:8px;margin-bottom:10px}
 form.add input{flex:1;font-size:16px;padding:10px 12px;min-height:46px;border:2px solid var(--line);border-radius:10px;background:var(--bg)}
 form.add input:focus{border-color:var(--acc);outline:0}
 .btn{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:0 16px;min-height:46px;font-weight:600}
 .btn.acc{background:var(--acc);color:#fff}
 .btn.ghost{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.5}
 ul{list-style:none;margin:0;padding:0}
-li.it{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:54px}
+li.it{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);min-height:56px;background:var(--bg)}
+li.it.imp{box-shadow:inset 4px 0 0 var(--acc)}
+[dir=rtl] li.it.imp{box-shadow:inset -4px 0 0 var(--acc)}
+li.it.dragging{opacity:.6;background:var(--soft)}
 .ck{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
 .ck span{width:26px;height:26px;border:2.5px solid var(--ink);border-radius:7px;display:grid;place-items:center}
 .ck[aria-pressed=true] span{background:var(--acc);border-color:var(--acc)}
 .ck svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:3.2;visibility:hidden}
 .ck[aria-pressed=true] svg{visibility:visible}
-.tx{flex:1;overflow-wrap:anywhere;padding-block:8px}
+.tx{flex:1;overflow-wrap:anywhere;padding-block:8px;background:none;border:0;text-align:start;padding-inline:0;min-height:44px}
 .done .tx{text-decoration:line-through;color:var(--mute)}
-.tx small{display:block;color:var(--mute);font-size:13px}
+.tx small{display:block;color:var(--mute);font-size:13px;text-decoration:none}
 .tx small b{color:var(--acc)}
+.tag{display:inline-block;border-radius:6px;padding:0 6px;background:var(--soft);color:var(--ink);font-size:12px;font-weight:600;margin-inline-end:4px}
+.tag.tm{background:var(--acc);color:#fff}
 .mini{flex:none;width:40px;height:44px;border:0;background:none;color:var(--mute);border-radius:8px;display:grid;place-items:center}
 .mini:hover{color:var(--ink);background:var(--soft)}
 .mini svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-li.it input.ed{flex:1;font-size:16px;padding:8px 10px;border:2px solid var(--acc);border-radius:8px;background:var(--bg)}
+.drag{touch-action:none;cursor:grab}
 .empty{color:var(--mute);padding:14px 0;margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
@@ -90,12 +101,12 @@ table.grid{border-collapse:collapse;font-size:13px}
 .cell{width:34px;height:40px;border:0;background:none;display:grid;place-items:center;padding:0;margin:auto}
 .cell span{width:20px;height:20px;border:2px solid var(--mute);border-radius:5px}
 .cell[aria-pressed=true] span{background:var(--acc);border-color:var(--acc)}
-.cell:disabled span{border-style:dotted;opacity:.35}
+.cell:disabled span{border-style:dotted;opacity:.3}
 .grid tfoot td{color:var(--mute);padding:6px 0;font-size:12px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px;margin-top:32px}
-.kpi{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:18px}
-.kpi div{font-size:14px;color:var(--mute)}
-.kpi .big{font-size:56px;color:var(--ink);display:block}
+.kpi{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.kpi div{font-size:14px;color:var(--mute);max-width:12em}
+.kpi .big{font-size:52px;color:var(--ink);display:block;font-family:var(--fn)}
 .kpi .big.a{color:var(--acc)}
 .an{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
 .an .n{font-weight:600;overflow-wrap:anywhere;font-size:15px}
@@ -107,6 +118,12 @@ table.grid{border-collapse:collapse;font-size:13px}
 .days div{flex:1;background:var(--acc);border-radius:2px 2px 0 0;min-height:2px;opacity:.9}
 .days div.z{background:var(--line)}
 .dlab{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:4px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:150px}
+.wk div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:var(--mute)}
+.wk i{display:block;background:var(--acc);border-radius:4px 4px 0 0;min-height:3px}
+.wk b{color:var(--ink);font-size:13px}
+.best li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:10px 0}
+.best b{font-family:var(--fn);font-size:24px;color:var(--acc)}
 /* planning */
 .plan{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px}
 @media(max-width:880px){.plan{grid-template-columns:minmax(0,1fr)}}
@@ -118,6 +135,7 @@ table.grid{border-collapse:collapse;font-size:13px}
 .now{background:var(--acc);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:18px}
 .now .big{font-size:clamp(30px,6vw,44px);display:block}
 .now p{margin:4px 0 0}
+.now .btn{background:#fff;color:#111;margin-top:12px}
 .tl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;margin-bottom:4px}
 .tl time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;padding-top:9px}
 .blk{border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;justify-content:center}
@@ -128,6 +146,7 @@ table.grid{border-collapse:collapse;font-size:13px}
 .k-pause,.k-libre{background:var(--soft)}
 .k-repas{border:2px solid var(--ink)}
 .k-routine{border:2px dashed var(--line)}
+.k-priere{border:2px solid var(--acc)}
 .k-sommeil{background:#1c1f3a;color:#e6e7ff}
 .blk.cur{outline:3px solid var(--acc);outline-offset:2px}
 .mix{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:20px 0 8px}
@@ -138,13 +157,18 @@ table.grid{border-collapse:collapse;font-size:13px}
 .psec{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:30px}
 .psec h2{font-size:30px}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:10px}
-.fg label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.fg label,.fl{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .fg input,.fg select,.fi{font-size:16px;padding:8px 10px;min-height:44px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
 .dch{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .clist li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);min-height:50px}
+.clist .cd{font-family:var(--fn);font-size:22px;color:var(--acc);white-space:nowrap}
 .ck2{display:flex;gap:8px 16px;flex-wrap:wrap;margin:8px 0}
 .ck2 label{display:flex;align-items:center;gap:8px;min-height:44px}
 .ck2 input{width:20px;height:20px;accent-color:var(--acc)}
+.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.pt div{background:var(--soft);border-radius:10px;padding:8px;text-align:center;font-size:13px;color:var(--mute)}
+.pt b{display:block;font-size:20px;color:var(--ink);font-family:var(--fn)}
+.pt div.nx{background:var(--acc);color:#fff}.pt div.nx b{color:#fff}
 .steps{padding-inline-start:20px;margin:10px 0}
 .steps li{margin-bottom:6px}
 .aires{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}
@@ -161,14 +185,29 @@ table.grid{border-collapse:collapse;font-size:13px}
 .sw button[aria-pressed=true] svg{visibility:visible}
 .preview{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px;border-radius:14px;background:var(--soft)}
 .preview svg{width:56px;height:56px;flex:none}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
 textarea{width:100%;min-height:120px;font-size:14px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);font-family:ui-monospace,Menlo,monospace}
 input[type=file]{font-size:15px;max-width:100%}
-.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px #0004;z-index:9;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:12px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px #0004;z-index:30;max-width:calc(100% - 32px)}
 [dir=rtl] .toast{padding:8px 18px 8px 8px}
 .toast button{background:var(--acc);color:#fff;border:0;border-radius:8px;min-height:40px;padding:0 14px;font-weight:600}
-.dlg{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:10;padding:16px}
-.dlg>div{background:var(--bg);border-radius:14px;padding:22px;max-width:400px}
+.dlg{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:20;padding:16px}
+.dlg>div{background:var(--bg);border-radius:16px;padding:22px;width:min(100%,440px);max-height:calc(100% - 32px);overflow:auto}
 .dlg p{margin:0 0 16px}
+.dlg h2{font-size:28px;margin-bottom:14px}
+.dlg .fl{margin-bottom:12px}
+.dlg .ck2{margin-top:0}
+/* minuteur */
+.pomo{position:fixed;inset:0;z-index:25;background:var(--acc);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+.pomo.brk{background:#1c1f3a}
+.pomo .ph{font-size:20px;font-weight:600}
+.pomo .lb{font-size:17px;opacity:.85;max-width:30ch}
+.pomo .tm{font-family:var(--fn);font-weight:800;font-size:clamp(96px,30vw,220px);line-height:1;font-variant-numeric:tabular-nums}
+.pomo .rg{width:min(80vw,420px);height:10px;background:#ffffff33;border-radius:5px;overflow:hidden}
+.pomo .rg i{display:block;height:100%;background:#fff}
+.pomo .row{justify-content:center}
+.pomo .btn{background:#fff;color:#111;min-width:120px}
+.pomo .btn.ghost{background:#ffffff26;color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -189,32 +228,36 @@ input[type=file]{font-size:15px;max-width:100%}
     <div class="hero" id="hero">
       <div class="dnav">
         <span class="lbl" id="dlabel"></span>
-        <button class="ib flip" id="prev" data-ia="prevD" aria-label="Jour précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="ib flip" id="prev" data-ia="prevD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></button>
         <button class="ib" id="today" data-i="today">Aujourd'hui</button>
-        <button class="ib flip" id="next" data-ia="nextD" aria-label="Jour suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="ib flip" id="next" data-ia="nextD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
-      <div class="pct"><span class="big" id="pct">0%</span><p id="pctx"></p></div>
+      <div class="pct"><span class="big" id="pct">0%</span><p id="pctx"></p><button class="ib" id="pomoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg><span data-i="pomoBtn"></span></button></div>
       <div class="meter"><i id="meter" style="width:0"></i></div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div id="v-jour" class="cols">
-    <section>
-      <h2 data-i="tasksH">Tâches du jour</h2>
-      <p class="sub" data-i="tasksSub"></p>
-      <form class="add" id="f-task"><input id="in-task" autocomplete="off" data-ip="newTask" data-ia="newTask"><button class="btn acc" data-i="add">Ajouter</button></form>
-      <ul id="tasks"></ul>
-      <div class="row"><button class="btn ghost" id="carry" data-i="carry"></button></div>
-    </section>
-    <section>
-      <h2 data-i="habH">Habitudes</h2>
-      <p class="sub" data-i="habSub"></p>
-      <form class="add" id="f-hab"><input id="in-hab" autocomplete="off" data-ip="newHab" data-ia="newHab"><button class="btn acc" data-i="add">Ajouter</button></form>
-      <ul id="habits"></ul>
-      <p class="note" id="seednote" hidden data-i="seedNote"></p>
-    </section>
+  <div id="v-jour">
+    <div class="strip" id="bkb" hidden><span id="bktx"></span><button class="btn acc" data-view="save" data-i="bkGo"></button></div>
+    <div class="strip" id="exb" hidden></div>
+    <div class="cols">
+      <section>
+        <h2 data-i="tasksH"></h2>
+        <p class="sub" data-i="tasksSub"></p>
+        <form class="add" id="f-task"><input id="in-task" autocomplete="off" data-ip="newTask" data-ia="newTask"><button class="btn acc" data-i="add"></button></form>
+        <ul id="tasks"></ul>
+        <div class="row"><button class="btn ghost" id="carry" data-i="carry"></button></div>
+      </section>
+      <section>
+        <h2 data-i="habH"></h2>
+        <p class="sub" data-i="habSub"></p>
+        <form class="add" id="f-hab"><input id="in-hab" autocomplete="off" data-ip="newHab" data-ia="newHab"><button class="btn acc" data-i="add"></button></form>
+        <ul id="habits"></ul>
+        <p class="note" id="seednote" hidden data-i="seedNote"></p>
+      </section>
+    </div>
   </div>
 
   <div id="v-mois" hidden>
@@ -224,12 +267,12 @@ input[type=file]{font-size:15px;max-width:100%}
       <button class="ib" id="mnow" data-i="thisM"></button>
       <button class="ib flip" id="mnext" data-ia="nextM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
+    <div class="kpi" id="kpi"></div>
     <div class="scroll"><table class="grid" id="grid"></table></div>
     <div class="stats">
       <section>
         <h2 data-i="anH"></h2>
         <p class="sub" data-i="anSub"></p>
-        <div class="kpi" id="kpi"></div>
         <div class="an" id="an"></div>
       </section>
       <section>
@@ -237,6 +280,15 @@ input[type=file]{font-size:15px;max-width:100%}
         <p class="sub" data-i="dailySub"></p>
         <div class="days" id="days"></div>
         <div class="dlab" id="dlab"></div>
+      </section>
+      <section>
+        <h2 data-i="stWeek"></h2>
+        <p class="sub" data-i="dailySub"></p>
+        <div class="wk" id="wk"></div>
+      </section>
+      <section>
+        <h2 data-i="stBest"></h2>
+        <ul class="best" id="best"></ul>
       </section>
     </div>
   </div>
@@ -278,6 +330,28 @@ input[type=file]{font-size:15px;max-width:100%}
           <ul class="clist" id="clist"></ul>
         </section>
         <section class="psec">
+          <h2 data-i="exH"></h2>
+          <p class="sub" data-i="exSub"></p>
+          <form id="f-exam">
+            <div class="fg">
+              <label style="grid-column:1/-1"><span data-i="subject"></span><input id="e-name" list="subjects" autocomplete="off" data-ip="subjPh"></label>
+              <label><span data-i="exDate"></span><input type="date" id="e-date"></label>
+              <label><span data-i="start"></span><input type="time" id="e-time"></label>
+            </div>
+            <datalist id="subjects"></datalist>
+            <button class="btn acc" data-i="exAdd"></button>
+          </form>
+          <ul class="clist" id="elist"></ul>
+        </section>
+        <section class="psec">
+          <h2 data-i="prH"></h2>
+          <div class="ck2"><label><input type="checkbox" id="pr-on"><span data-i="prOn"></span></label></div>
+          <div class="fg"><label><span data-i="prCity"></span><select id="pr-city"></select></label></div>
+          <div class="pt" id="ptimes"></div>
+          <div class="ck2" id="prn-row" hidden><label><input type="checkbox" id="pr-notif"><span data-i="prNotif"></span></label></div>
+          <p class="note" data-i="prNote"></p>
+        </section>
+        <section class="psec">
           <h2 data-i="rhythmH"></h2>
           <div class="fg">
             <label><span data-i="wakeL"></span><input type="time" id="s-wake" data-set="wake"></label>
@@ -293,18 +367,22 @@ input[type=file]{font-size:15px;max-width:100%}
         </section>
         <section class="psec">
           <h2 data-i="remH"></h2>
-          <p data-i="remP"></p>
+          <p id="remP"></p>
+          <div class="row" id="nat-row" hidden><button class="btn acc" id="n-enable" data-i="nEnable"></button><button class="btn ghost" id="n-exact" data-i="nExact" hidden></button><button class="btn ghost" id="n-test" data-i="nTest"></button></div>
+          <p class="note" id="n-status"></p>
           <div class="fg">
             <label><span data-i="remBefore"></span><select id="s-remind" data-set="remind"><option value="0" data-i="r0"></option><option value="5" data-i="r5"></option><option value="10" data-i="r10"></option><option value="15" data-i="r15"></option></select></label>
-            <label><span data-i="until"></span><input type="date" id="s-until" data-set="until"></label>
+            <label class="web-only"><span data-i="until"></span><input type="date" id="s-until" data-set="until"></label>
           </div>
           <div class="ck2" id="kinds"></div>
-          <div class="row"><button class="btn acc" id="ics" data-i="icsBtn"></button></div>
-          <p class="note" id="icsnote"></p>
-          <ol class="steps"><li data-h="step1"></li><li data-h="step2"></li><li data-h="step3"></li></ol>
-          <p class="note" data-i="tip"></p>
-          <div class="row" id="nrow" hidden><button class="btn ghost" id="notif" data-i="notifBtn"></button></div>
-          <p class="note" id="nnote"></p>
+          <div class="web-only">
+            <div class="row"><button class="btn acc" id="ics" data-i="icsBtn"></button></div>
+            <p class="note" id="icsnote"></p>
+            <ol class="steps"><li data-h="step1"></li><li data-h="step2"></li><li data-h="step3"></li></ol>
+            <p class="note" data-i="tip"></p>
+            <div class="row" id="nrow" hidden><button class="btn ghost" id="notif" data-i="notifBtn"></button></div>
+            <p class="note" id="nnote"></p>
+          </div>
         </section>
       </div>
     </div>
@@ -322,13 +400,20 @@ input[type=file]{font-size:15px;max-width:100%}
       <div class="seg" id="modes" role="group"></div>
       <div class="preview"><svg aria-hidden="true"><use href="#logo"/></svg><div><b>Yajoura</b><br><span class="sub" id="cname"></span></div></div>
     </section>
+    <section class="web-only" id="apk">
+      <h2 data-i="apkH"></h2>
+      <p data-i="apkP"></p>
+      <div class="row"><a class="btn acc" href="https://github.com/najimoujja281-sys/mes-taches/releases/latest/download/yajoura.apk" data-i="apkBtn"></a></div>
+      <p class="note" data-i="apkNote"></p>
+    </section>
     <section>
       <h2 data-i="dataH"></h2>
       <p data-i="dataP"></p>
+      <p class="note" id="lastbk"></p>
     </section>
     <section>
       <h2 data-i="expH"></h2>
-      <div class="row"><button class="btn acc" id="copy" data-i="copy"></button><button class="btn ghost" id="dl" data-i="dl"></button></div>
+      <div class="row"><button class="btn acc" id="share" data-i="share" hidden></button><button class="btn acc" id="copy" data-i="copy"></button><button class="btn ghost" id="dl" data-i="dl"></button></div>
       <p class="note" id="expnote"></p>
     </section>
     <section>
@@ -345,120 +430,185 @@ input[type=file]{font-size:15px;max-width:100%}
   </div>
 </main>
 
+<div class="pomo" id="pomo" hidden role="dialog" aria-modal="true">
+  <div class="ph" id="po-ph"></div>
+  <div class="lb" id="po-lb"></div>
+  <div class="tm" id="po-tm">25:00</div>
+  <div class="rg"><i id="po-rg"></i></div>
+  <div class="lb" id="po-ct"></div>
+  <div class="row"><button class="btn" id="po-hold"></button><button class="btn ghost" id="po-skip" data-i="pSkip"></button><button class="btn ghost" id="po-stop" data-i="pStop"></button></div>
+</div>
+
+<div class="dlg" id="edlg" hidden role="dialog" aria-modal="true" aria-labelledby="ed-h"><div>
+  <h2 id="ed-h"></h2>
+  <form id="ed-form">
+    <label class="fl"><span data-i="fText"></span><input class="fi" id="ed-text" autocomplete="off"></label>
+    <div id="ed-task">
+      <div class="fg">
+        <label><span data-i="fTime"></span><input type="time" id="ed-time"></label>
+        <label><span data-i="fCat"></span><select id="ed-cat"></select></label>
+      </div>
+      <div class="ck2"><label><input type="checkbox" id="ed-imp"><span data-i="fImp"></span></label></div>
+      <label class="fl"><span data-i="fNote"></span><textarea class="fi" id="ed-note" style="min-height:80px;font-family:var(--fb)"></textarea></label>
+    </div>
+    <div id="ed-hab">
+      <span class="fl" data-i="fDays"></span>
+      <div class="dch" id="ed-days" role="group"></div>
+    </div>
+    <div class="row"><button class="btn acc" data-i="save"></button><button class="btn ghost" type="button" id="ed-cancel" data-i="cancel"></button><button class="btn ghost" type="button" id="ed-del" data-i="del"></button></div>
+  </form>
+</div></div>
+
 <div class="toast" id="toast" hidden><span id="tmsg"></span><button id="tundo" data-i="undo"></button></div>
 <div class="dlg" id="dlg" hidden><div><p id="dmsg"></p><div class="row"><button class="btn acc" id="dok" data-i="yes"></button><button class="btn ghost" id="dno" data-i="no"></button></div></div></div>
 
 <script>
 {
-// ---------- Textes ----------
+// ===================== Textes =====================
 const T={
 fr:{
 tJour:'Jour',tMois:'Mois',tPlan:'Planning',tSet:'Réglages',undoA:'Annuler la dernière action',prevD:'Jour précédent',nextD:'Jour suivant',today:'Aujourd\'hui',yesterday:'Hier',tomorrow:'Demain',
 pNone:'Rien de prévu ce jour-là. Ajoute une tâche.',pAll:'Tout est fait : {0} sur {1}. Bravo.',pSome:'{0} sur {1} faites. Encore {2}.',
-tasksH:'Tâches du jour',tasksSub:'Ce que tu dois faire seulement ce jour-là.',newTask:'Nouvelle tâche…',add:'Ajouter',noTasks:'Aucune tâche pour ce jour.',carry:'Reporter les non faites à demain',
-habH:'Habitudes',habSub:'Reviennent chaque jour, suivies dans la vue Mois.',newHab:'Nouvelle habitude…',noHab:'Aucune habitude. Ajoutes-en une (ex. lire, sport, prière à l\'heure).',seedNote:'Ce sont des exemples : modifie-les ou supprime-les.',
-streak:n=>`Série : <b>${n} jour${n>1?'s':''}</b>`,check:'Cocher',edit:'Modifier',del:'Supprimer',save:'Enregistrer',
+tasksH:'Tâches du jour',tasksSub:'Touche une tâche pour ajouter une heure, une note ou une catégorie. Fais glisser ⠿ pour changer l\'ordre.',newTask:'Nouvelle tâche…',add:'Ajouter',noTasks:'Aucune tâche pour ce jour.',carry:'Reporter les non faites à demain',
+habH:'Habitudes',habSub:'Touche une habitude pour choisir ses jours. Suivies dans la vue Mois.',newHab:'Nouvelle habitude…',noHab:'Aucune habitude. Ajoutes-en une (ex. lire, sport, prière à l\'heure).',seedNote:'Ce sont des exemples : modifie-les ou supprime-les.',
+streak:n=>`Série : <b>${n} jour${n>1?'s':''}</b>`,check:'Cocher',edit:'Modifier',del:'Supprimer',save:'Enregistrer',cancel:'Annuler',drag:'Déplacer',
+dTaskH:'Tâche',dHabH:'Habitude',fText:'Texte',fTime:'Heure (rappel)',fImp:'Importante',fCat:'Catégorie',fNote:'Note',fDays:'Jours',everyDay:'Tous les jours',
+cat_:'Sans catégorie',cat_etudes:'Études',cat_maison:'Maison',cat_sport:'Sport',cat_sante:'Santé',cat_travail:'Travail',cat_perso:'Perso',
 prevM:'Mois précédent',nextM:'Mois suivant',thisM:'Ce mois',habCol:'Habitude',noHabRow:'Aucune habitude',doneRow:'Fait',cellA:'{0}, le {1}',
-anH:'Analyse',anSub:'Objectif (jours dans le mois) contre réalisé. Touche le chiffre pour changer l\'objectif.',goalA:'Objectif pour {0}',anEmpty:'Ajoute des habitudes dans la vue Jour.',kGoal:'de l\'objectif',kHab:'habitudes cochées',kTasks:'tâches faites',
-dailyH:'Chaque jour',dailySub:'Part des habitudes et tâches faites, jour par jour.',
+anH:'Analyse',anSub:'Objectif contre réalisé. Touche le chiffre pour changer l\'objectif.',goalA:'Objectif pour {0}',anEmpty:'Ajoute des habitudes dans la vue Jour.',kGoal:'de l\'objectif',kHab:'habitudes cochées',kTasks:'tâches faites',
+dailyH:'Chaque jour',dailySub:'Part des habitudes et tâches faites, jour par jour.',stWeek:'7 derniers jours',stBest:'Meilleures séries',stFocus:'de concentration',stVs:'pts par rapport au mois dernier',stDays:'jours',stNone:'Pas encore de série.',
 planH:'Ma journée type',now:'Maintenant',nowT:'Jusqu\'à {0}, encore {1}.',nextT:' Ensuite : {0} à {1}.',toTasks:'Ajouter les révisions d\'aujourd\'hui à mes tâches',
 bWake:'Réveil et préparation',bBed:'Se préparer à dormir, sans écran',lunch:'Déjeuner',dinner:'Dîner',bPauseC:'Pause après les cours',bPause:'Pause',bStudy:'Révision',bFree:'Repos, temps libre',bSleep:'Dormir',
-mCours:'Cours',mEtude:'Révision',mRepos:'Repos',mRepas:'Repas',mRoutine:'Routines',mSommeil:'Sommeil',
+mCours:'Cours',mEtude:'Révision',mRepos:'Repos',mRepas:'Repas',mRoutine:'Routines',mPriere:'Prière',mSommeil:'Sommeil',
 wSleep:'Seulement {0} de sommeil : vise au moins 7 h, couche-toi plus tôt.',wStudy:'Il manque {0} de révision : pas assez de temps libre ce jour-là.',wNoC:'Ajoute tes cours : le planning se construit autour.',h:'h',min:'min',
 ttH:'Emploi du temps',ttSub:'Tes cours de la semaine. Le planning se refait tout seul à chaque changement.',aiSub:'Avec internet : choisis une photo de ton emploi du temps, ou colle son texte.',aiPh:'Ou colle le texte ici (ex. Lundi 8h30-10h30 Anatomie)…',aiGo:'Lire l\'emploi du temps',manual:'Ou ajoute chaque cours à la main :',
 aiRead:'Lecture en cours… ça peut prendre une minute.',aiNeed:'Choisis une photo ou colle un texte.',aiNone:'Aucun cours trouvé. Essaie une photo plus nette ou ajoute-les à la main.',aiFound:'{0} cours trouvés. Vérifie avant d\'ajouter :',aiRep:'Remplacer mon emploi du temps',aiAdd:'Ajouter aux cours existants',aiRate:'Trop de demandes, réessaie dans un moment.',aiImg:'Cette image n\'est pas acceptée : essaie une autre photo (JPEG ou PNG).',aiFail:'La lecture a échoué. Réessaie, ou ajoute les cours à la main.',
 subject:'Matière',subjPh:'ex. Anatomie',start:'Début',end:'Fin',addCourse:'Ajouter le cours',noCourses:'Aucun cours pour l\'instant.',endAfter:'L\'heure de fin doit être après le début',pickDay:'Choisis au moins un jour',cAdded:'Cours ajouté',cDel:'Cours supprimé',cAddedN:'{0} cours ajoutés',
+exH:'Examens',exSub:'La matière passe en priorité dans les révisions pendant les deux semaines avant.',exDate:'Date',exAdd:'Ajouter l\'examen',exNone:'Aucun examen prévu.',exam:'Examen',exNeed:'Écris la matière et la date',exAdded:'Examen ajouté',exDel:'Examen supprimé',
+exIn:n=>n===0?'aujourd\'hui':n===1?'demain':`dans ${n} jours`,exCd:n=>n===0?'Auj.':'J-'+n,
+prH:'Prières',prOn:'Ajouter les prières au planning',prCity:'Ville',prNotif:'Notification à chaque prière',prNote:'Calcul hors ligne (Fajr 19°, Icha 17°). Peut différer de 1 à 3 minutes des horaires officiels.',prBlock:'Prière · {0}',
+pr_fajr:'Fajr',pr_sunrise:'Chourouq',pr_dhuhr:'Dohr',pr_asr:'Asr',pr_maghrib:'Maghrib',pr_isha:'Icha',
 rhythmH:'Mon rythme',wakeL:'Réveil',bedL:'Coucher',sessionL:'Séance de travail (min)',brkL:'Pause (min)',goalWL:'Révision en semaine (h)',goalWeL:'Révision le week-end (h)',rhythmNote:'Pas de révision dans la dernière heure avant le coucher, pour mieux dormir.',
-remH:'Rappels sur le téléphone',remP:'Une page web fermée ne peut pas envoyer de notifications sans internet. Ce qui marche toujours : mettre ton planning dans l\'agenda du téléphone. L\'agenda sonne au début de chaque bloc, hors ligne, sans ouvrir l\'appli.',remBefore:'Rappel',r0:'À l\'heure pile',r5:'5 min avant',r10:'10 min avant',r15:'15 min avant',until:'Jusqu\'au',icsBtn:'Télécharger pour l\'agenda (.ics)',
+remH:'Rappels sur le téléphone',remP:'Une page web fermée ne peut pas envoyer de notifications sans internet. Ici, mets ton planning dans l\'agenda du téléphone : il sonne au début de chaque bloc, hors ligne. Pour de vraies notifications, installe l\'appli Android (Réglages).',
+remPnat:'L\'appli t\'envoie une notification au début de chaque bloc du planning et à l\'heure de tes tâches, même fermée et sans internet.',
+remBefore:'Rappel',r0:'À l\'heure pile',r5:'5 min avant',r10:'10 min avant',r15:'15 min avant',until:'Jusqu\'au',icsBtn:'Télécharger pour l\'agenda (.ics)',
 step1:'<b>Samsung :</b> ouvre le fichier téléchargé et choisis Agenda Samsung.',step2:'<b>Google Agenda :</b> sur PC, calendar.google.com, Paramètres, Importer. Il arrive ensuite sur le téléphone.',step3:'<b>iPhone :</b> ouvre le fichier puis « Ajouter tout ».',tip:'Astuce : importe-le dans un agenda à part nommé « Planning ». Si ton emploi du temps change, supprime cet agenda et importe le nouveau fichier.',
 notifBtn:'Alertes quand l\'appli est ouverte',notifOn:'Activé : une alerte s\'affiche au début de chaque bloc tant que l\'appli est ouverte.',notifOff:'Refusé ici. Utilise l\'agenda pour les rappels.',notifNA:'Pas disponible ici. Utilise l\'agenda pour les rappels.',
+nEnable:'Activer les notifications',nOn:'Notifications activées : {0} rappels programmés.',nDenied:'Notifications refusées : active-les dans les paramètres du téléphone, rubrique Applis, Yajoura.',nExact:'Autoriser les rappels à l\'heure exacte',nTest:'Tester une notification',nTestBody:'Ça marche ! Tes rappels arriveront comme ça.',
 kCours:'Cours',kEtude:'Révision',kPause:'Pauses et repos',kRepas:'Repas',kRoutine:'Réveil et coucher',icsNone:'Coche au moins un type de rappel.',icsCount:' {0} rappels qui reviennent chaque semaine.',
 fSaved:'Fichier enregistré.',fDecl:'Téléchargement annulé.',fHost:'Cette appli ne peut pas enregistrer de fichier : ouvre la page dans un navigateur.',fNA:'Téléchargement impossible ici.',fDone:'Fichier téléchargé : ouvre-le depuis tes téléchargements.',
-alert:'C\'est l\'heure : {0} jusqu\'à {1}',toTasksN:'{0} séances ajoutées aux tâches du jour',
+alert:'C\'est l\'heure : {0} jusqu\'à {1}',toTasksN:'{0} séances ajoutées aux tâches du jour',taskNow:'C\'est l\'heure : {0}',
+pomoBtn:'Minuteur',pWork:'Concentration',pBreak:'Pause',pHold:'Pause',pResume:'Reprendre',pSkip:'Passer',pStop:'Arrêter',pStart:'Démarrer le minuteur',pFree:'Séance libre',pCount:'Séances faites : {0} · aujourd\'hui {1}',pWorkEnd:'Séance terminée : pause de {0} min.',pBreakEnd:'Pause terminée : on reprend.',
 langH:'Langue',colorH:'Couleur principale',modeH:'Mode',auto:'Automatique',light:'Clair',dark:'Sombre',
 c_orange:'Orange',c_red:'Rouge',c_blue:'Bleu',c_green:'Vert',c_purple:'Violet',c_pink:'Rose',c_teal:'Turquoise',
-dataH:'Tes données restent sur cet appareil',dataP:'Tout est enregistré dans le navigateur, sans internet et sans compte. Le téléphone et le PC ont chacun leur propre liste : pour passer de l\'un à l\'autre, copie la sauvegarde ici et importe-la de l\'autre côté.',
-expH:'Exporter',copy:'Copier la sauvegarde',dl:'Télécharger un fichier',copied:'Copié. Colle-le dans « Importer » sur ton autre appareil, ou garde-le dans tes notes.',copyFail:'Copie bloquée : le texte est dans la case Importer ci-dessous, sélectionne-le et copie-le.',
+apkH:'Appli Android',apkP:'Pour de vraies notifications même quand l\'appli est fermée, installe la version Android. Elle marche sans internet.',apkBtn:'Télécharger l\'APK',apkNote:'Android peut afficher un avertissement car l\'appli ne vient pas du Play Store : autorise l\'installation pour cette fois. Tes données ne passent pas toutes seules de cette version à l\'APK : utilise Copier la sauvegarde puis Importer.',
+dataH:'Tes données restent sur cet appareil',dataP:'Tout est enregistré sur l\'appareil, sans internet et sans compte. Si tu effaces les données du navigateur ou changes de téléphone, elles sont perdues : fais une sauvegarde régulièrement.',
+lastBk:'Dernière sauvegarde : {0}.',neverBk:'Aucune sauvegarde pour l\'instant.',bkBanner:'Dernière sauvegarde il y a {0} jours.',bkNever:'Tu n\'as encore jamais sauvegardé tes données.',bkGo:'Sauvegarder',
+expH:'Exporter',share:'Partager la sauvegarde',copy:'Copier la sauvegarde',dl:'Télécharger un fichier',copied:'Copié. Colle-le dans « Importer » sur ton autre appareil, ou garde-le dans tes notes.',copyFail:'Copie bloquée : le texte est dans la case Importer ci-dessous, sélectionne-le et copie-le.',shared:'Sauvegarde envoyée.',
 impH:'Importer',impSub:'Choisis un fichier .json ou colle le texte copié. Ça remplace les données de cet appareil.',pastePh:'Colle ta sauvegarde ici…',impBtn:'Importer le texte',resetH:'Tout effacer',resetBtn:'Effacer toutes les données',
 invalid:'Texte invalide',notBackup:'Ce n\'est pas une sauvegarde de Yajoura',askImp:'Remplacer les données de cet appareil par cette sauvegarde ?',imported:'Sauvegarde importée',askReset:'Effacer toutes les tâches et habitudes de cet appareil ?',erased:'Tout est effacé',
 undo:'Annuler',nothing:'Rien à annuler',undone:'Action annulée',tDel:'Tâche supprimée',hDel:'Habitude supprimée',askHDel:'Supprimer l\'habitude « {0} » et tout son historique ?',carried:'Tâches reportées à demain',yes:'Oui',no:'Non',
 eDate:'Date',eTask:'Tâche',eDone:'Faite',eYes:'oui',eNo:'non',
-seedH:['Se lever à 6h','Lire 20 minutes','Sport 30 min','Boire 2 L d\'eau'],seedT:['Réviser le chapitre 3','Appeler la banque','Faire les courses'],
-aiPrompt:'Tu lis un emploi du temps scolaire ou universitaire'},
+seedH:['Se lever à 6h','Lire 20 minutes','Sport 30 min','Boire 2 L d\'eau'],seedT:['Réviser le chapitre 3','Appeler la banque','Faire les courses']},
 ar:{
 tJour:'اليوم',tMois:'الشهر',tPlan:'البرنامج',tSet:'الإعدادات',undoA:'التراجع عن آخر عملية',prevD:'اليوم السابق',nextD:'اليوم التالي',today:'اليوم',yesterday:'أمس',tomorrow:'غدا',
 pNone:'لا شيء مبرمج لهذا اليوم. أضف مهمة.',pAll:'أنجزت كل شيء: {0} من {1}. أحسنت.',pSome:'أنجزت {0} من {1}. بقي {2}.',
-tasksH:'مهام اليوم',tasksSub:'ما يجب فعله في هذا اليوم فقط.',newTask:'مهمة جديدة…',add:'إضافة',noTasks:'لا توجد مهام لهذا اليوم.',carry:'تأجيل غير المنجز إلى الغد',
-habH:'العادات',habSub:'تتكرر كل يوم، وتتابعها في صفحة الشهر.',newHab:'عادة جديدة…',noHab:'لا توجد عادات. أضف واحدة (مثلا: القراءة، الرياضة، الصلاة في وقتها).',seedNote:'هذه أمثلة: عدّلها أو احذفها.',
-streak:n=>`سلسلة: <b>${n} ${n>2&&n<11?'أيام':'يوم'}</b>`,check:'تحديد',edit:'تعديل',del:'حذف',save:'حفظ',
+tasksH:'مهام اليوم',tasksSub:'المس مهمة لإضافة ساعة أو ملاحظة أو فئة. اسحب ⠿ لتغيير الترتيب.',newTask:'مهمة جديدة…',add:'إضافة',noTasks:'لا توجد مهام لهذا اليوم.',carry:'تأجيل غير المنجز إلى الغد',
+habH:'العادات',habSub:'المس عادة لاختيار أيامها. تتابعها في صفحة الشهر.',newHab:'عادة جديدة…',noHab:'لا توجد عادات. أضف واحدة (مثلا: القراءة، الرياضة، الصلاة في وقتها).',seedNote:'هذه أمثلة: عدّلها أو احذفها.',
+streak:n=>`سلسلة: <b>${n} ${n>2&&n<11?'أيام':'يوم'}</b>`,check:'تحديد',edit:'تعديل',del:'حذف',save:'حفظ',cancel:'إلغاء',drag:'نقل',
+dTaskH:'مهمة',dHabH:'عادة',fText:'النص',fTime:'الساعة (تذكير)',fImp:'مهمة جدا',fCat:'الفئة',fNote:'ملاحظة',fDays:'الأيام',everyDay:'كل يوم',
+cat_:'بدون فئة',cat_etudes:'الدراسة',cat_maison:'المنزل',cat_sport:'الرياضة',cat_sante:'الصحة',cat_travail:'العمل',cat_perso:'شخصي',
 prevM:'الشهر السابق',nextM:'الشهر التالي',thisM:'هذا الشهر',habCol:'العادة',noHabRow:'لا توجد عادات',doneRow:'المنجز',cellA:'{0}، يوم {1}',
-anH:'التحليل',anSub:'الهدف (عدد الأيام في الشهر) مقابل المنجز. المس الرقم لتغيير الهدف.',goalA:'الهدف لـ {0}',anEmpty:'أضف عادات في صفحة اليوم.',kGoal:'من الهدف',kHab:'عادة منجزة',kTasks:'مهمة منجزة',
-dailyH:'كل يوم',dailySub:'نسبة العادات والمهام المنجزة، يوما بيوم.',
+anH:'التحليل',anSub:'الهدف مقابل المنجز. المس الرقم لتغيير الهدف.',goalA:'الهدف لـ {0}',anEmpty:'أضف عادات في صفحة اليوم.',kGoal:'من الهدف',kHab:'عادة منجزة',kTasks:'مهمة منجزة',
+dailyH:'كل يوم',dailySub:'نسبة العادات والمهام المنجزة، يوما بيوم.',stWeek:'آخر 7 أيام',stBest:'أفضل السلاسل',stFocus:'من التركيز',stVs:'نقطة مقارنة بالشهر الماضي',stDays:'يوم',stNone:'لا توجد سلسلة بعد.',
 planH:'يومي النموذجي',now:'الآن',nowT:'حتى {0}، بقي {1}.',nextT:' بعد ذلك: {0} على {1}.',toTasks:'أضف مراجعات اليوم إلى مهامي',
 bWake:'الاستيقاظ والاستعداد',bBed:'الاستعداد للنوم، بدون شاشة',lunch:'الغداء',dinner:'العشاء',bPauseC:'استراحة بعد الدروس',bPause:'استراحة',bStudy:'مراجعة',bFree:'راحة، وقت حر',bSleep:'النوم',
-mCours:'الدروس',mEtude:'المراجعة',mRepos:'الراحة',mRepas:'الوجبات',mRoutine:'الروتين',mSommeil:'النوم',
+mCours:'الدروس',mEtude:'المراجعة',mRepos:'الراحة',mRepas:'الوجبات',mRoutine:'الروتين',mPriere:'الصلاة',mSommeil:'النوم',
 wSleep:'فقط {0} من النوم: حاول 7 ساعات على الأقل ونم مبكرا.',wStudy:'ينقص {0} من المراجعة: لا يوجد وقت حر كاف في هذا اليوم.',wNoC:'أضف دروسك: سيُبنى البرنامج حولها.',h:'س',min:'د',
 ttH:'استعمال الزمن',ttSub:'دروسك خلال الأسبوع. يُعاد البرنامج تلقائيا عند كل تغيير.',aiSub:'مع الإنترنت: اختر صورة لاستعمال الزمن أو الصق نصه.',aiPh:'أو الصق النص هنا (مثلا: الاثنين 8:30-10:30 التشريح)…',aiGo:'قراءة استعمال الزمن',manual:'أو أضف كل درس يدويا:',
 aiRead:'جارٍ القراءة… قد يستغرق ذلك دقيقة.',aiNeed:'اختر صورة أو الصق نصا.',aiNone:'لم يتم العثور على دروس. جرّب صورة أوضح أو أضفها يدويا.',aiFound:'تم العثور على {0} درس. تحقق قبل الإضافة:',aiRep:'استبدال استعمال الزمن',aiAdd:'إضافة إلى الدروس الحالية',aiRate:'طلبات كثيرة، أعد المحاولة بعد قليل.',aiImg:'هذه الصورة غير مقبولة: جرّب صورة أخرى (JPEG أو PNG).',aiFail:'فشلت القراءة. أعد المحاولة أو أضف الدروس يدويا.',
 subject:'المادة',subjPh:'مثلا: التشريح',start:'البداية',end:'النهاية',addCourse:'إضافة الدرس',noCourses:'لا توجد دروس بعد.',endAfter:'يجب أن تكون النهاية بعد البداية',pickDay:'اختر يوما واحدا على الأقل',cAdded:'تمت إضافة الدرس',cDel:'تم حذف الدرس',cAddedN:'تمت إضافة {0} درس',
+exH:'الامتحانات',exSub:'تصبح المادة أولوية في المراجعة خلال الأسبوعين اللذين يسبقان الامتحان.',exDate:'التاريخ',exAdd:'إضافة الامتحان',exNone:'لا توجد امتحانات مبرمجة.',exam:'امتحان',exNeed:'اكتب المادة والتاريخ',exAdded:'تمت إضافة الامتحان',exDel:'تم حذف الامتحان',
+exIn:n=>n===0?'اليوم':n===1?'غدا':`بعد ${n} ${n>2&&n<11?'أيام':'يوما'}`,exCd:n=>n===0?'اليوم':'ي-'+n,
+prH:'الصلاة',prOn:'إضافة الصلوات إلى البرنامج',prCity:'المدينة',prNotif:'إشعار عند كل صلاة',prNote:'حساب بدون إنترنت (الفجر 19°، العشاء 17°). قد يختلف بدقيقة إلى 3 دقائق عن التوقيت الرسمي.',prBlock:'صلاة {0}',
+pr_fajr:'الفجر',pr_sunrise:'الشروق',pr_dhuhr:'الظهر',pr_asr:'العصر',pr_maghrib:'المغرب',pr_isha:'العشاء',
 rhythmH:'إيقاعي',wakeL:'الاستيقاظ',bedL:'النوم',sessionL:'حصة العمل (دقيقة)',brkL:'الاستراحة (دقيقة)',goalWL:'المراجعة أيام الأسبوع (ساعة)',goalWeL:'المراجعة في العطلة الأسبوعية (ساعة)',rhythmNote:'لا مراجعة في الساعة الأخيرة قبل النوم، لنوم أفضل.',
-remH:'تذكيرات على الهاتف',remP:'صفحة ويب مغلقة لا يمكنها إرسال إشعارات بدون إنترنت. الحل الذي ينجح دائما: إضافة برنامجك إلى مفكرة الهاتف. المفكرة ترن عند بداية كل فترة، بدون إنترنت وبدون فتح التطبيق.',remBefore:'التذكير',r0:'في الوقت نفسه',r5:'قبل 5 دقائق',r10:'قبل 10 دقائق',r15:'قبل 15 دقيقة',until:'حتى تاريخ',icsBtn:'تنزيل للمفكرة (.ics)',
+remH:'تذكيرات على الهاتف',remP:'صفحة ويب مغلقة لا يمكنها إرسال إشعارات بدون إنترنت. هنا، أضف برنامجك إلى مفكرة الهاتف: ترن عند بداية كل فترة بدون إنترنت. للحصول على إشعارات حقيقية، ثبّت تطبيق أندرويد (الإعدادات).',
+remPnat:'يرسل لك التطبيق إشعارا عند بداية كل فترة من البرنامج وفي وقت مهامك، حتى وهو مغلق وبدون إنترنت.',
+remBefore:'التذكير',r0:'في الوقت نفسه',r5:'قبل 5 دقائق',r10:'قبل 10 دقائق',r15:'قبل 15 دقيقة',until:'حتى تاريخ',icsBtn:'تنزيل للمفكرة (.ics)',
 step1:'<b>سامسونغ:</b> افتح الملف الذي تم تنزيله واختر مفكرة سامسونغ.',step2:'<b>مفكرة غوغل:</b> من الحاسوب، calendar.google.com، الإعدادات، استيراد. ستظهر بعدها في الهاتف.',step3:'<b>آيفون:</b> افتح الملف ثم «إضافة الكل».',tip:'نصيحة: استورده في مفكرة منفصلة باسم «البرنامج». إذا تغير استعمال الزمن، احذف هذه المفكرة واستورد الملف الجديد.',
 notifBtn:'تنبيهات عندما يكون التطبيق مفتوحا',notifOn:'تم التفعيل: يظهر تنبيه عند بداية كل فترة ما دام التطبيق مفتوحا.',notifOff:'مرفوض هنا. استعمل المفكرة للتذكيرات.',notifNA:'غير متاح هنا. استعمل المفكرة للتذكيرات.',
+nEnable:'تفعيل الإشعارات',nOn:'الإشعارات مفعلة: {0} تذكير مبرمج.',nDenied:'الإشعارات مرفوضة: فعّلها من إعدادات الهاتف، التطبيقات، Yajoura.',nExact:'السماح بالتذكير في الوقت المضبوط',nTest:'تجربة إشعار',nTestBody:'يعمل! ستصلك التذكيرات هكذا.',
 kCours:'الدروس',kEtude:'المراجعة',kPause:'الاستراحات والراحة',kRepas:'الوجبات',kRoutine:'الاستيقاظ والنوم',icsNone:'اختر نوعا واحدا من التذكيرات على الأقل.',icsCount:' {0} تذكيرا يتكرر كل أسبوع.',
 fSaved:'تم حفظ الملف.',fDecl:'تم إلغاء التنزيل.',fHost:'هذا التطبيق لا يستطيع حفظ الملفات: افتح الصفحة في متصفح.',fNA:'التنزيل غير ممكن هنا.',fDone:'تم تنزيل الملف: افتحه من التنزيلات.',
-alert:'حان الوقت: {0} حتى {1}',toTasksN:'تمت إضافة {0} حصة إلى مهام اليوم',
+alert:'حان الوقت: {0} حتى {1}',toTasksN:'تمت إضافة {0} حصة إلى مهام اليوم',taskNow:'حان الوقت: {0}',
+pomoBtn:'المؤقت',pWork:'تركيز',pBreak:'استراحة',pHold:'إيقاف مؤقت',pResume:'استئناف',pSkip:'تخطي',pStop:'إيقاف',pStart:'تشغيل المؤقت',pFree:'حصة حرة',pCount:'الحصص المنجزة: {0} · اليوم {1}',pWorkEnd:'انتهت الحصة: استراحة {0} دقيقة.',pBreakEnd:'انتهت الاستراحة: لنعد إلى العمل.',
 langH:'اللغة',colorH:'اللون الرئيسي',modeH:'الوضع',auto:'تلقائي',light:'فاتح',dark:'داكن',
 c_orange:'برتقالي',c_red:'أحمر',c_blue:'أزرق',c_green:'أخضر',c_purple:'بنفسجي',c_pink:'وردي',c_teal:'فيروزي',
-dataH:'بياناتك تبقى على هذا الجهاز',dataP:'كل شيء محفوظ في المتصفح، بدون إنترنت وبدون حساب. للهاتف والحاسوب قائمة خاصة بكل منهما: للانتقال من جهاز إلى آخر، انسخ النسخة الاحتياطية هنا واستوردها في الجهاز الآخر.',
-expH:'تصدير',copy:'نسخ النسخة الاحتياطية',dl:'تنزيل ملف',copied:'تم النسخ. الصقه في «استيراد» على جهازك الآخر، أو احتفظ به في ملاحظاتك.',copyFail:'النسخ ممنوع هنا: النص موجود في خانة الاستيراد أدناه، حدده وانسخه.',
+apkH:'تطبيق أندرويد',apkP:'للحصول على إشعارات حقيقية حتى والتطبيق مغلق، ثبّت نسخة أندرويد. تعمل بدون إنترنت.',apkBtn:'تنزيل APK',apkNote:'قد يظهر أندرويد تحذيرا لأن التطبيق ليس من متجر Play: اسمح بالتثبيت هذه المرة. بياناتك لا تنتقل تلقائيا من هذه النسخة إلى التطبيق: استعمل نسخ النسخة الاحتياطية ثم الاستيراد.',
+dataH:'بياناتك تبقى على هذا الجهاز',dataP:'كل شيء محفوظ على الجهاز، بدون إنترنت وبدون حساب. إذا مسحت بيانات المتصفح أو غيرت الهاتف تضيع البيانات: احفظ نسخة احتياطية بانتظام.',
+lastBk:'آخر نسخة احتياطية: {0}.',neverBk:'لا توجد نسخة احتياطية بعد.',bkBanner:'آخر نسخة احتياطية قبل {0} يوم.',bkNever:'لم تحفظ بياناتك بعد.',bkGo:'احفظ نسخة',
+expH:'تصدير',share:'مشاركة النسخة الاحتياطية',copy:'نسخ النسخة الاحتياطية',dl:'تنزيل ملف',copied:'تم النسخ. الصقه في «استيراد» على جهازك الآخر، أو احتفظ به في ملاحظاتك.',copyFail:'النسخ ممنوع هنا: النص موجود في خانة الاستيراد أدناه، حدده وانسخه.',shared:'تم إرسال النسخة الاحتياطية.',
 impH:'استيراد',impSub:'اختر ملف .json أو الصق النص المنسوخ. سيحل محل بيانات هذا الجهاز.',pastePh:'الصق نسختك الاحتياطية هنا…',impBtn:'استيراد النص',resetH:'مسح الكل',resetBtn:'مسح جميع البيانات',
 invalid:'نص غير صالح',notBackup:'هذه ليست نسخة احتياطية من Yajoura',askImp:'استبدال بيانات هذا الجهاز بهذه النسخة؟',imported:'تم استيراد النسخة',askReset:'مسح كل المهام والعادات من هذا الجهاز؟',erased:'تم مسح كل شيء',
 undo:'تراجع',nothing:'لا شيء للتراجع عنه',undone:'تم التراجع',tDel:'تم حذف المهمة',hDel:'تم حذف العادة',askHDel:'حذف العادة «{0}» وكل سجلها؟',carried:'تم تأجيل المهام إلى الغد',yes:'نعم',no:'لا',
 eDate:'التاريخ',eTask:'المهمة',eDone:'منجزة',eYes:'نعم',eNo:'لا',
-seedH:['الاستيقاظ على 6','القراءة 20 دقيقة','الرياضة 30 دقيقة','شرب 2 لتر من الماء'],seedT:['مراجعة الفصل 3','الاتصال بالبنك','التسوق'],
-aiPrompt:'Tu lis un emploi du temps scolaire ou universitaire'},
+seedH:['الاستيقاظ على 6','القراءة 20 دقيقة','الرياضة 30 دقيقة','شرب 2 لتر من الماء'],seedT:['مراجعة الفصل 3','الاتصال بالبنك','التسوق']},
 en:{
 tJour:'Today',tMois:'Month',tPlan:'Planner',tSet:'Settings',undoA:'Undo last action',prevD:'Previous day',nextD:'Next day',today:'Today',yesterday:'Yesterday',tomorrow:'Tomorrow',
 pNone:'Nothing planned for this day. Add a task.',pAll:'All done: {0} of {1}. Well done.',pSome:'{0} of {1} done. {2} to go.',
-tasksH:'Today\'s tasks',tasksSub:'Things to do on this day only.',newTask:'New task…',add:'Add',noTasks:'No tasks for this day.',carry:'Move unfinished to tomorrow',
-habH:'Habits',habSub:'Repeat every day, tracked in the Month view.',newHab:'New habit…',noHab:'No habits yet. Add one (e.g. reading, exercise, praying on time).',seedNote:'These are examples: edit or delete them.',
-streak:n=>`Streak: <b>${n} day${n>1?'s':''}</b>`,check:'Check',edit:'Edit',del:'Delete',save:'Save',
+tasksH:'Today\'s tasks',tasksSub:'Tap a task to add a time, a note or a category. Drag ⠿ to reorder.',newTask:'New task…',add:'Add',noTasks:'No tasks for this day.',carry:'Move unfinished to tomorrow',
+habH:'Habits',habSub:'Tap a habit to choose its days. Tracked in the Month view.',newHab:'New habit…',noHab:'No habits yet. Add one (e.g. reading, exercise, praying on time).',seedNote:'These are examples: edit or delete them.',
+streak:n=>`Streak: <b>${n} day${n>1?'s':''}</b>`,check:'Check',edit:'Edit',del:'Delete',save:'Save',cancel:'Cancel',drag:'Move',
+dTaskH:'Task',dHabH:'Habit',fText:'Text',fTime:'Time (reminder)',fImp:'Important',fCat:'Category',fNote:'Note',fDays:'Days',everyDay:'Every day',
+cat_:'No category',cat_etudes:'Studies',cat_maison:'Home',cat_sport:'Sport',cat_sante:'Health',cat_travail:'Work',cat_perso:'Personal',
 prevM:'Previous month',nextM:'Next month',thisM:'This month',habCol:'Habit',noHabRow:'No habits',doneRow:'Done',cellA:'{0}, day {1}',
-anH:'Analysis',anSub:'Goal (days in the month) vs. done. Tap the number to change the goal.',goalA:'Goal for {0}',anEmpty:'Add habits in the Today view.',kGoal:'of goal',kHab:'habits checked',kTasks:'tasks done',
-dailyH:'Day by day',dailySub:'Share of habits and tasks done, day by day.',
+anH:'Analysis',anSub:'Goal vs. done. Tap the number to change the goal.',goalA:'Goal for {0}',anEmpty:'Add habits in the Today view.',kGoal:'of goal',kHab:'habits checked',kTasks:'tasks done',
+dailyH:'Day by day',dailySub:'Share of habits and tasks done, day by day.',stWeek:'Last 7 days',stBest:'Best streaks',stFocus:'of focus',stVs:'pts vs last month',stDays:'days',stNone:'No streak yet.',
 planH:'My typical day',now:'Now',nowT:'Until {0}, {1} left.',nextT:' Next: {0} at {1}.',toTasks:'Add today\'s study sessions to my tasks',
 bWake:'Wake up and get ready',bBed:'Get ready for bed, no screens',lunch:'Lunch',dinner:'Dinner',bPauseC:'Break after class',bPause:'Break',bStudy:'Study',bFree:'Rest, free time',bSleep:'Sleep',
-mCours:'Classes',mEtude:'Study',mRepos:'Rest',mRepas:'Meals',mRoutine:'Routines',mSommeil:'Sleep',
+mCours:'Classes',mEtude:'Study',mRepos:'Rest',mRepas:'Meals',mRoutine:'Routines',mPriere:'Prayer',mSommeil:'Sleep',
 wSleep:'Only {0} of sleep: aim for at least 7 h, go to bed earlier.',wStudy:'{0} of study missing: not enough free time that day.',wNoC:'Add your classes: the plan is built around them.',h:'h',min:'min',
 ttH:'Timetable',ttSub:'Your weekly classes. The plan rebuilds itself after each change.',aiSub:'With internet: pick a photo of your timetable, or paste its text.',aiPh:'Or paste the text here (e.g. Monday 8:30-10:30 Anatomy)…',aiGo:'Read timetable',manual:'Or add each class by hand:',
 aiRead:'Reading… this can take a minute.',aiNeed:'Pick a photo or paste some text.',aiNone:'No classes found. Try a sharper photo or add them by hand.',aiFound:'{0} classes found. Check before adding:',aiRep:'Replace my timetable',aiAdd:'Add to existing classes',aiRate:'Too many requests, try again shortly.',aiImg:'This image isn\'t accepted: try another photo (JPEG or PNG).',aiFail:'Reading failed. Try again, or add classes by hand.',
 subject:'Subject',subjPh:'e.g. Anatomy',start:'Start',end:'End',addCourse:'Add class',noCourses:'No classes yet.',endAfter:'End time must be after start',pickDay:'Pick at least one day',cAdded:'Class added',cDel:'Class deleted',cAddedN:'{0} classes added',
+exH:'Exams',exSub:'That subject gets priority in your study sessions for the two weeks before.',exDate:'Date',exAdd:'Add exam',exNone:'No exams planned.',exam:'Exam',exNeed:'Enter the subject and the date',exAdded:'Exam added',exDel:'Exam deleted',
+exIn:n=>n===0?'today':n===1?'tomorrow':`in ${n} days`,exCd:n=>n===0?'Today':'D-'+n,
+prH:'Prayers',prOn:'Add prayers to the plan',prCity:'City',prNotif:'Notify at each prayer',prNote:'Calculated offline (Fajr 19°, Isha 17°). May differ by 1–3 minutes from official times.',prBlock:'Prayer · {0}',
+pr_fajr:'Fajr',pr_sunrise:'Sunrise',pr_dhuhr:'Dhuhr',pr_asr:'Asr',pr_maghrib:'Maghrib',pr_isha:'Isha',
 rhythmH:'My rhythm',wakeL:'Wake up',bedL:'Bedtime',sessionL:'Work session (min)',brkL:'Break (min)',goalWL:'Study on weekdays (h)',goalWeL:'Study at weekends (h)',rhythmNote:'No study in the last hour before bed, for better sleep.',
-remH:'Phone reminders',remP:'A closed web page can\'t send notifications without internet. What always works: put your plan in your phone\'s calendar. The calendar rings at the start of each block, offline, without opening the app.',remBefore:'Remind me',r0:'On time',r5:'5 min before',r10:'10 min before',r15:'15 min before',until:'Until',icsBtn:'Download for calendar (.ics)',
+remH:'Phone reminders',remP:'A closed web page can\'t send notifications without internet. Here, put your plan in your phone\'s calendar: it rings at the start of each block, offline. For real notifications, install the Android app (Settings).',
+remPnat:'The app notifies you at the start of each plan block and at your task times, even when closed and offline.',
+remBefore:'Remind me',r0:'On time',r5:'5 min before',r10:'10 min before',r15:'15 min before',until:'Until',icsBtn:'Download for calendar (.ics)',
 step1:'<b>Samsung:</b> open the downloaded file and choose Samsung Calendar.',step2:'<b>Google Calendar:</b> on a computer, calendar.google.com, Settings, Import. It then shows up on your phone.',step3:'<b>iPhone:</b> open the file, then “Add all”.',tip:'Tip: import it into a separate calendar called “Planner”. If your timetable changes, delete that calendar and import the new file.',
 notifBtn:'Alerts while the app is open',notifOn:'On: an alert shows at the start of each block while the app is open.',notifOff:'Refused here. Use the calendar for reminders.',notifNA:'Not available here. Use the calendar for reminders.',
+nEnable:'Turn on notifications',nOn:'Notifications on: {0} reminders scheduled.',nDenied:'Notifications refused: turn them on in phone settings, Apps, Yajoura.',nExact:'Allow exact-time reminders',nTest:'Test a notification',nTestBody:'It works! Your reminders will look like this.',
 kCours:'Classes',kEtude:'Study',kPause:'Breaks and rest',kRepas:'Meals',kRoutine:'Wake-up and bedtime',icsNone:'Tick at least one reminder type.',icsCount:' {0} reminders repeating every week.',
 fSaved:'File saved.',fDecl:'Download cancelled.',fHost:'This app can\'t save files: open the page in a browser.',fNA:'Download not possible here.',fDone:'File downloaded: open it from your downloads.',
-alert:'Time for: {0} until {1}',toTasksN:'{0} sessions added to today\'s tasks',
+alert:'Time for: {0} until {1}',toTasksN:'{0} sessions added to today\'s tasks',taskNow:'Time for: {0}',
+pomoBtn:'Timer',pWork:'Focus',pBreak:'Break',pHold:'Pause',pResume:'Resume',pSkip:'Skip',pStop:'Stop',pStart:'Start the timer',pFree:'Free session',pCount:'Sessions done: {0} · today {1}',pWorkEnd:'Session done: {0}-minute break.',pBreakEnd:'Break over: back to work.',
 langH:'Language',colorH:'Main colour',modeH:'Mode',auto:'Automatic',light:'Light',dark:'Dark',
 c_orange:'Orange',c_red:'Red',c_blue:'Blue',c_green:'Green',c_purple:'Purple',c_pink:'Pink',c_teal:'Teal',
-dataH:'Your data stays on this device',dataP:'Everything is saved in the browser, with no internet and no account. Your phone and computer each keep their own list: to move from one to the other, copy the backup here and import it on the other device.',
-expH:'Export',copy:'Copy backup',dl:'Download a file',copied:'Copied. Paste it into “Import” on your other device, or keep it in your notes.',copyFail:'Copy blocked: the text is in the Import box below, select it and copy it.',
+apkH:'Android app',apkP:'For real notifications even when the app is closed, install the Android version. It works offline.',apkBtn:'Download the APK',apkNote:'Android may warn you because the app isn\'t from the Play Store: allow the install this once. Your data doesn\'t move to the APK by itself: use Copy backup, then Import.',
+dataH:'Your data stays on this device',dataP:'Everything is saved on the device, with no internet and no account. If you clear browser data or change phones, it\'s lost: back up regularly.',
+lastBk:'Last backup: {0}.',neverBk:'No backup yet.',bkBanner:'Last backup {0} days ago.',bkNever:'You haven\'t backed up your data yet.',bkGo:'Back up',
+expH:'Export',share:'Share backup',copy:'Copy backup',dl:'Download a file',copied:'Copied. Paste it into “Import” on your other device, or keep it in your notes.',copyFail:'Copy blocked: the text is in the Import box below, select it and copy it.',shared:'Backup sent.',
 impH:'Import',impSub:'Pick a .json file or paste the copied text. It replaces the data on this device.',pastePh:'Paste your backup here…',impBtn:'Import text',resetH:'Erase everything',resetBtn:'Erase all data',
 invalid:'Invalid text',notBackup:'This is not a Yajoura backup',askImp:'Replace this device\'s data with this backup?',imported:'Backup imported',askReset:'Erase all tasks and habits on this device?',erased:'Everything erased',
 undo:'Undo',nothing:'Nothing to undo',undone:'Undone',tDel:'Task deleted',hDel:'Habit deleted',askHDel:'Delete the habit “{0}” and all its history?',carried:'Tasks moved to tomorrow',yes:'Yes',no:'No',
 eDate:'Date',eTask:'Task',eDone:'Done',eYes:'yes',eNo:'no',
-seedH:['Wake up at 6','Read for 20 minutes','Exercise 30 min','Drink 2 L of water'],seedT:['Review chapter 3','Call the bank','Do the shopping'],
-aiPrompt:'Tu lis un emploi du temps scolaire ou universitaire'}
+seedH:['Wake up at 6','Read for 20 minutes','Exercise 30 min','Drink 2 L of water'],seedT:['Review chapter 3','Call the bank','Do the shopping']}
 };
 const LOC={fr:'fr-FR',ar:'ar-MA-u-nu-latn',en:'en-GB'};
 const COLORS=[['orange','#ff4a1c'],['red','#e11d48'],['blue','#2563eb'],['green','#16a34a'],['purple','#7c3aed'],['pink','#db2777'],['teal','#0d9488']];
+const CATS=['','etudes','maison','sport','sante','travail','perso'];
+const CITIES=[['casablanca','Casablanca','الدار البيضاء',33.5731,-7.5898],['rabat','Rabat','الرباط',34.0209,-6.8416],['marrakech','Marrakech','مراكش',31.6295,-7.9811],['fes','Fès','فاس',34.0181,-5.0078],['tanger','Tanger','طنجة',35.7595,-5.834],['agadir','Agadir','أكادير',30.4278,-9.5981],['meknes','Meknès','مكناس',33.8935,-5.5473],['oujda','Oujda','وجدة',34.6814,-1.9086],['kenitra','Kénitra','القنيطرة',34.261,-6.5802],['tetouan','Tétouan','تطوان',35.5889,-5.3626],['safi','Safi','آسفي',32.2994,-9.2372],['eljadida','El Jadida','الجديدة',33.2316,-8.5007],['benimellal','Béni Mellal','بني ملال',32.3373,-6.3498],['khouribga','Khouribga','خريبكة',32.8811,-6.9063],['settat','Settat','سطات',33.001,-7.6166],['nador','Nador','الناظور',35.1681,-2.9335],['alhoceima','Al Hoceïma','الحسيمة',35.2517,-3.9372],['larache','Larache','العرائش',35.1932,-6.1557],['taza','Taza','تازة',34.21,-4.01],['errachidia','Errachidia','الرشيدية',31.9314,-4.4246],['ouarzazate','Ouarzazate','ورزازات',30.9189,-6.8936],['zagora','Zagora','زاكورة',30.3324,-5.8384],['essaouira','Essaouira','الصويرة',31.5085,-9.7595],['tiznit','Tiznit','تيزنيت',29.6974,-9.7316],['guelmim','Guelmim','كلميم',28.987,-10.0574],['laayoune','Laâyoune','العيون',27.1253,-13.1625],['dakhla','Dakhla','الداخلة',23.6848,-15.958]];
 const UIKEY='yajoura-ui';
 let UI={lang:'fr',color:'orange',mode:'auto'};
 try{const u=JSON.parse(localStorage.getItem(UIKEY)||'null');if(u)UI={...UI,...u};else{const n=(navigator.language||'').slice(0,2);UI.lang=n==='ar'?'ar':n==='en'?'en':'fr'}}catch(e){}
 const t=(k,...a)=>{const v=(T[UI.lang]||T.fr)[k]??T.fr[k]??k;return typeof v==='string'?v.replace(/\{(\d)\}/g,(_,i)=>a[i]):v};
 
+// ===================== Outils =====================
 const KEY='mes-taches-v1';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -466,20 +616,29 @@ const pad=n=>String(n).padStart(2,'0');
 const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)};
 const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return key(d)};
+const diffDays=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const dim=ym=>{const[y,m]=ym.split('-').map(Number);return new Date(y,m,0).getDate()};
 const loc=()=>LOC[UI.lang]||LOC.fr;
-const dayName=(d,style)=>{const x=new Date(2026,0,4+d);let s=x.toLocaleDateString(loc(),{weekday:style});return s.replace(/\.$/,'')};
+const dayName=(d,style)=>new Date(2026,0,4+d).toLocaleDateString(loc(),{weekday:style}).replace(/\.$/,'');
+const toM=s=>{const[h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
+const fmt=m=>{m=((Math.round(m)%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
+const dur=m=>m>=60?`${Math.floor(m/60)} ${t('h')}${m%60?' '+pad(m%60):''}`:`${m} ${t('min')}`;
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const ICON={
   check:'<svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg>',
   edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
-  del:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>'
+  del:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>',
+  grip:'<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.4"/><circle cx="15" cy="6" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="15" cy="12" r="1.4"/><circle cx="9" cy="18" r="1.4"/><circle cx="15" cy="18" r="1.4"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
 };
+const CAP=window.Capacitor,NATIVE=!!CAP?.isNativePlatform?.();
+const LN=NATIVE?CAP.Plugins?.LocalNotifications:null;
 
-let S,cur,view='jour',ym,editing=null,undoStack=[],pending=null,tmr;
+let S,cur,view='jour',ym,undoStack=[],pending=null,tmr;
 const today=()=>key(new Date());
 
-// ---------- Langue et couleurs ----------
+// ===================== Langue et couleurs =====================
 const root=document.documentElement,origTheme=root.getAttribute('data-theme');
 function saveUI(){try{localStorage.setItem(UIKEY,JSON.stringify(UI))}catch(e){}}
 function applyUI(){
@@ -493,15 +652,23 @@ function applyUI(){
   for(const e of document.querySelectorAll('[data-h]'))e.innerHTML=t(e.dataset.h);
   for(const e of document.querySelectorAll('[data-ip]'))e.placeholder=t(e.dataset.ip);
   for(const e of document.querySelectorAll('[data-ia]'))e.setAttribute('aria-label',t(e.dataset.ia));
+  for(const e of document.querySelectorAll('.web-only'))e.hidden=NATIVE;
+  $('remP').textContent=NATIVE?t('remPnat'):t('remP');
+  $('nat-row').hidden=!NATIVE;$('prn-row').hidden=!NATIVE;
+  $('ed-cat').innerHTML=CATS.map(c=>`<option value="${c}">${esc(t('cat_'+c))}</option>`).join('');
+  $('pr-city').innerHTML=CITIES.map(c=>`<option value="${c[0]}">${esc(UI.lang==='ar'?c[2]:c[1])}</option>`).join('');
+  $('share').hidden=!(NATIVE||navigator.canShare?.({files:[new File(['{}'],'a.json',{type:'application/json'})]}));
+  pomoPaint();
 }
 function renderSettings(){
   $('langs').innerHTML=[['fr','Français'],['ar','العربية'],['en','English']].map(([k,l])=>`<button data-act="lang" data-v="${k}" aria-pressed="${UI.lang===k}" lang="${k}">${l}</button>`).join('');
   $('colors').innerHTML=COLORS.map(([k,c])=>`<button data-act="color" data-v="${k}" style="background:${c}" aria-pressed="${UI.color===k}" aria-label="${esc(t('c_'+k))}" title="${esc(t('c_'+k))}">${ICON.check}</button>`).join('');
   $('modes').innerHTML=['auto','light','dark'].map(k=>`<button data-act="mode" data-v="${k}" aria-pressed="${UI.mode===k}">${t(k)}</button>`).join('');
   $('cname').textContent=t('c_'+UI.color);
+  $('lastbk').textContent=S.lastBackup?t('lastBk',parse(S.lastBackup).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})):t('neverBk');
 }
 
-// ---------- Données ----------
+// ===================== Données =====================
 function seed(){
   const td=today();
   const h=t('seedH').map(n=>({id:uid(),name:n,goal:dim(td.slice(0,7)),from:addDays(td,-6)}));
@@ -512,36 +679,51 @@ function seed(){
 }
 function valid(o){return o&&Array.isArray(o.habits)&&typeof o.tasks==='object'&&typeof o.checks==='object'}
 function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(valid(o))return o}}catch(e){}return null}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}syncNotifs()}
 function commit(fn,msg){undoStack.push(JSON.stringify(S));if(undoStack.length>40)undoStack.shift();fn();save();render();if(msg)toast(msg,true)}
-function undo(){if(!undoStack.length){toast(t('nothing'));return}S=JSON.parse(undoStack.pop());P();save();render();toast(t('undone'))}
+function undo(){if(!undoStack.length){toast(t('nothing'));return}S=JSON.parse(undoStack.pop());fix();save();render();toast(t('undone'))}
 function toast(m,canUndo){$('tmsg').textContent=m;$('tundo').hidden=!canUndo;$('toast').hidden=false;clearTimeout(tmr);tmr=setTimeout(()=>$('toast').hidden=true,4000)}
 function ask(m,fn){$('dmsg').textContent=m;$('dlg').hidden=false;pending=fn;$('dok').focus()}
 
 const tasksOf=d=>S.tasks[d]||(S.tasks[d]=[]);
 const checksOf=d=>S.checks[d]||[];
-const activeHabits=d=>S.habits.filter(h=>!h.from||h.from<=d);
+const wdOf=d=>parse(d).getDay();
+const sched=(h,d)=>(!h.from||h.from<=d)&&(!h.days||!h.days.length||h.days.includes(wdOf(d)));
+const activeHabits=d=>S.habits.filter(h=>sched(h,d));
 function dayScore(d){
   const hs=activeHabits(d),c=checksOf(d),ts=S.tasks[d]||[];
   const total=hs.length+ts.length,done=hs.filter(h=>c.includes(h.id)).length+ts.filter(x=>x.done).length;
   return {total,done,p:total?Math.round(done*100/total):0};
 }
 function streak(h){
-  let d=cur,n=0;
+  let d=cur,n=0,i=0;
   if(!checksOf(d).includes(h.id))d=addDays(d,-1);
-  while(checksOf(d).includes(h.id)){n++;d=addDays(d,-1)}
+  while(i++<400){if(!sched(h,d)){if(h.from&&d<h.from)break;d=addDays(d,-1);continue}if(!checksOf(d).includes(h.id))break;n++;d=addDays(d,-1)}
   return n;
 }
+function bestStreak(h){
+  let d=h.from&&h.from>addDays(today(),-400)?h.from:addDays(today(),-400),run=0,best=0;const td=today();
+  while(d<=td){if(sched(h,d)){if(checksOf(d).includes(h.id)){run++;best=Math.max(best,run)}else if(d<td)run=0}d=addDays(d,1)}
+  return best;
+}
 
-// ---------- Vue Jour ----------
-function item(kind,o,done,sub){
-  const id=o.id,txt=kind==='t'?o.text:o.name;
-  if(editing===kind+id)return `<li class="it"><input class="ed" id="ed-${id}" data-kind="${kind}" data-id="${id}" value="${esc(txt)}" aria-label="${t('edit')}"><button class="mini" data-act="saveed" data-kind="${kind}" data-id="${id}" aria-label="${t('save')}">${ICON.check}</button></li>`;
+// ===================== Vue Jour =====================
+function taskItem(o){
+  const sub=[o.time?`<span class="tag tm">${esc(o.time)}</span>`:'',o.cat?`<span class="tag">${esc(t('cat_'+o.cat))}</span>`:'',o.note?esc(o.note.length>60?o.note.slice(0,60)+'…':o.note):''].filter(Boolean).join(' ');
+  return `<li class="it${o.done?' done':''}${o.imp?' imp':''}" data-id="${o.id}">
+    <button class="ck" data-act="ttog" data-id="${o.id}" aria-pressed="${!!o.done}" aria-label="${t('check')}"><span>${ICON.check}</span></button>
+    <button class="tx" data-act="topen" data-id="${o.id}">${esc(o.text)}${sub?`<small>${sub}</small>`:''}</button>
+    <button class="mini drag" aria-label="${t('drag')}">${ICON.grip}</button>
+    <button class="mini" data-act="tdel" data-id="${o.id}" aria-label="${t('del')}">${ICON.del}</button>
+  </li>`;
+}
+function habItem(h,done){
+  const s=streak(h),days=h.days&&h.days.length&&h.days.length<7?[...h.days].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b)).map(d=>esc(dayName(d,'short'))).join(UI.lang==='ar'?'، ':', '):'';
+  const sub=[s?t('streak')(s):'',days].filter(Boolean).join(' · ');
   return `<li class="it${done?' done':''}">
-    <button class="ck" data-act="${kind}tog" data-id="${id}" aria-pressed="${done}" aria-label="${t('check')}"><span>${ICON.check}</span></button>
-    <div class="tx">${esc(txt)}${sub?`<small>${sub}</small>`:''}</div>
-    <button class="mini" data-act="edit" data-kind="${kind}" data-id="${id}" aria-label="${t('edit')}">${ICON.edit}</button>
-    <button class="mini" data-act="${kind}del" data-id="${id}" aria-label="${t('del')}">${ICON.del}</button>
+    <button class="ck" data-act="htog" data-id="${h.id}" aria-pressed="${done}" aria-label="${t('check')}"><span>${ICON.check}</span></button>
+    <button class="tx" data-act="hopen" data-id="${h.id}">${esc(h.name)}${sub?`<small>${sub}</small>`:''}</button>
+    <button class="mini" data-act="hdel" data-id="${h.id}" aria-label="${t('del')}">${ICON.del}</button>
   </li>`;
 }
 function renderDay(){
@@ -555,57 +737,156 @@ function renderDay(){
   $('meter').style.width=sc.p+'%';
   $('pctx').textContent=!sc.total?t('pNone'):sc.done===sc.total?t('pAll',sc.done,sc.total):t('pSome',sc.done,sc.total,sc.total-sc.done);
   const ts=tasksOf(cur);
-  $('tasks').innerHTML=ts.length?ts.map(o=>item('t',o,o.done)).join(''):`<p class="empty">${t('noTasks')}</p>`;
+  $('tasks').innerHTML=ts.length?ts.map(taskItem).join(''):`<p class="empty">${t('noTasks')}</p>`;
   $('carry').hidden=!ts.some(o=>!o.done);
-  const hs=activeHabits(cur),c=checksOf(cur);
-  $('habits').innerHTML=hs.length?hs.map(h=>{const s=streak(h);return item('h',h,c.includes(h.id),s?t('streak')(s):'')}).join(''):`<p class="empty">${t('noHab')}</p>`;
+  const c=checksOf(cur);
+  const hs=activeHabits(cur);
+  $('habits').innerHTML=hs.length?hs.map(h=>habItem(h,c.includes(h.id))).join(''):`<p class="empty">${t('noHab')}</p>`;
   $('seednote').hidden=!S.seed;
-  if(editing){const e=document.querySelector('input.ed');if(e){e.focus();e.select()}}
+  // sauvegarde
+  const hasData=S.habits.length||Object.values(S.tasks).some(a=>a.length);
+  const age=S.lastBackup?diffDays(S.lastBackup,td):null;
+  $('bkb').hidden=!hasData||S.seed||(age!==null&&age<7)||(age===null&&diffDays(S.created||td,td)<3);
+  $('bktx').textContent=age===null?t('bkNever'):t('bkBanner',age);
+  // examen proche
+  const ex=upcomingExams()[0];
+  if(ex&&diffDays(td,ex.date)<=14){$('exb').hidden=false;$('exb').innerHTML=`<span><b>${t('exam')}</b> · ${esc(ex.subject)} · ${esc(t('exIn')(diffDays(td,ex.date)))}${ex.time?' · '+esc(ex.time):''}</span>`}else $('exb').hidden=true;
 }
 
-// ---------- Vue Mois ----------
+// glisser pour réordonner les tâches
+{
+  let drag=null;
+  $('tasks').addEventListener('pointerdown',e=>{
+    const h=e.target.closest('.drag');if(!h)return;
+    const li=h.closest('li');drag={li,id:li.dataset.id};li.classList.add('dragging');h.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  $('tasks').addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('#tasks li');
+    if(!el||el===drag.li)return;
+    const r=el.getBoundingClientRect();
+    el.parentNode.insertBefore(drag.li,e.clientY<r.top+r.height/2?el:el.nextSibling);
+  });
+  const end=()=>{
+    if(!drag)return;
+    const ids=[...$('tasks').querySelectorAll('li')].map(l=>l.dataset.id);
+    drag.li.classList.remove('dragging');drag=null;
+    const old=tasksOf(cur).map(x=>x.id).join();
+    if(ids.join()!==old)commit(()=>{const m=Object.fromEntries(tasksOf(cur).map(x=>[x.id,x]));S.tasks[cur]=ids.map(i=>m[i]).filter(Boolean)});
+  };
+  $('tasks').addEventListener('pointerup',end);$('tasks').addEventListener('pointercancel',end);
+}
+
+// fenêtre de détails (tâche ou habitude)
+let edit=null,edDays=[];
+function openEdit(kind,id){
+  edit={kind,id};
+  const o=kind==='t'?tasksOf(cur).find(x=>x.id===id):S.habits.find(x=>x.id===id);if(!o)return;
+  $('ed-h').textContent=t(kind==='t'?'dTaskH':'dHabH');
+  $('ed-text').value=kind==='t'?o.text:o.name;
+  $('ed-task').hidden=kind!=='t';$('ed-hab').hidden=kind!=='h';
+  if(kind==='t'){$('ed-time').value=o.time||'';$('ed-cat').value=o.cat||'';$('ed-imp').checked=!!o.imp;$('ed-note').value=o.note||''}
+  else{edDays=o.days&&o.days.length?[...o.days]:[0,1,2,3,4,5,6];paintEdDays()}
+  $('edlg').hidden=false;$('ed-text').focus();
+}
+function paintEdDays(){$('ed-days').innerHTML=ORDER.map(d=>`<button type="button" data-act="edd" data-d="${d}" aria-pressed="${edDays.includes(d)}">${esc(dayName(d,'short'))}</button>`).join('')}
+$('ed-form').addEventListener('submit',e=>{
+  e.preventDefault();if(!edit)return;
+  const v=$('ed-text').value.trim();if(!v){$('ed-text').focus();return}
+  const {kind,id}=edit;
+  commit(()=>{
+    if(kind==='t'){const o=tasksOf(cur).find(x=>x.id===id);if(!o)return;o.text=v;o.time=$('ed-time').value||undefined;o.cat=$('ed-cat').value||undefined;o.imp=$('ed-imp').checked||undefined;o.note=$('ed-note').value.trim()||undefined}
+    else{const o=S.habits.find(x=>x.id===id);if(!o)return;o.name=v;o.days=edDays.length&&edDays.length<7?[...edDays]:undefined}
+  });
+  $('edlg').hidden=true;edit=null;
+});
+$('ed-cancel').onclick=()=>{$('edlg').hidden=true;edit=null};
+$('ed-del').onclick=()=>{if(!edit)return;const{kind,id}=edit;$('edlg').hidden=true;edit=null;if(kind==='t')commit(()=>{S.tasks[cur]=tasksOf(cur).filter(x=>x.id!==id)},t('tDel'));else delHabit(id)};
+function delHabit(id){const h=S.habits.find(x=>x.id===id);if(!h)return;ask(t('askHDel',h.name),()=>commit(()=>{S.habits=S.habits.filter(x=>x.id!==id);for(const d in S.checks)S.checks[d]=S.checks[d].filter(x=>x!==id)},t('hDel')))}
+
+// ===================== Vue Mois =====================
+function monthRate(ymx){
+  const n=dim(ymx),td=today();let g=0,a=0;
+  for(let i=1;i<=n;i++){const d=`${ymx}-${pad(i)}`;if(d>td)break;const hs=activeHabits(d),c=checksOf(d);g+=hs.length;a+=hs.filter(h=>c.includes(h.id)).length}
+  return g?a*100/g:null;
+}
 function renderMonth(){
   const n=dim(ym),td=today();
   $('mlabel').textContent=parse(ym+'-01').toLocaleDateString(loc(),{month:'long',year:'numeric'});
   const days=[...Array(n)].map((_,i)=>`${ym}-${pad(i+1)}`);
-  const wd=d=>dayName(parse(d).getDay(),'narrow');
-  const we=d=>{const x=parse(d).getDay();return x===0||x===6};
-  let h=`<thead><tr><th class="h">${t('habCol')}</th>${days.map(d=>`<th class="${d===td?'t':''}${we(d)?' we':''}">${wd(d)}<b>${+d.slice(8)}</b></th>`).join('')}</tr></thead><tbody>`;
-  h+=S.habits.length?S.habits.map(x=>`<tr><th class="h">${esc(x.name)}</th>${days.map(d=>{const on=checksOf(d).includes(x.id),dis=(x.from&&d<x.from)||d>td;return `<td class="${we(d)?'we':''}"><button class="cell" data-act="cell" data-id="${x.id}" data-d="${d}" aria-pressed="${on}" ${dis?'disabled':''} aria-label="${esc(t('cellA',x.name,+d.slice(8)))}"><span></span></button></td>`}).join('')}</tr>`).join(''):`<tr><th class="h">${t('noHabRow')}</th><td colspan="${n}"></td></tr>`;
+  const we=d=>{const x=wdOf(d);return x===0||x===6};
+  let h=`<thead><tr><th class="h">${t('habCol')}</th>${days.map(d=>`<th class="${d===td?'t':''}${we(d)?' we':''}">${esc(dayName(wdOf(d),'narrow'))}<b>${+d.slice(8)}</b></th>`).join('')}</tr></thead><tbody>`;
+  h+=S.habits.length?S.habits.map(x=>`<tr><th class="h">${esc(x.name)}</th>${days.map(d=>{const on=checksOf(d).includes(x.id),dis=!sched(x,d)||d>td;return `<td class="${we(d)?'we':''}"><button class="cell" data-act="cell" data-id="${x.id}" data-d="${d}" aria-pressed="${on}" ${dis?'disabled':''} aria-label="${esc(t('cellA',x.name,+d.slice(8)))}"><span></span></button></td>`}).join('')}</tr>`).join(''):`<tr><th class="h">${t('noHabRow')}</th><td colspan="${n}"></td></tr>`;
   h+=`</tbody><tfoot><tr><th class="h">${t('doneRow')}</th>${days.map(d=>{if(d>td)return '<td></td>';const s=dayScore(d);return `<td>${s.total?s.p+'%':''}</td>`}).join('')}</tr></tfoot>`;
   $('grid').innerHTML=h;
   const tc=$('grid').querySelector('thead th.t');
-  if(tc){const sc=$('grid').parentElement;const r=root.dir==='rtl';sc.scrollLeft=r?-Math.max(0,($('grid').offsetWidth-tc.offsetLeft-tc.offsetWidth)-sc.clientWidth+110):Math.max(0,tc.offsetLeft-sc.clientWidth+110)}
+  if(tc){const sc=$('grid').parentElement;sc.scrollLeft=root.dir==='rtl'?-Math.max(0,($('grid').offsetWidth-tc.offsetLeft-tc.offsetWidth)-sc.clientWidth+110):Math.max(0,tc.offsetLeft-sc.clientWidth+110)}
   let goal=0,act=0;
   const rows=S.habits.map(x=>{
-    const a=days.filter(d=>checksOf(d).includes(x.id)).length,g=Math.min(x.goal||n,n);
+    const sd=days.filter(d=>sched(x,d)).length||1;
+    const a=days.filter(d=>checksOf(d).includes(x.id)).length,g=Math.min(x.goal||sd,sd);
     goal+=g;act+=a;
-    return `<div class="n">${esc(x.name)}</div><div class="v"><span>${a} /</span><input type="number" min="1" max="${n}" value="${g}" id="goal-${x.id}" data-goal="${x.id}" aria-label="${esc(t('goalA',x.name))}"></div><div class="bar"><i style="width:${Math.min(100,Math.round(a*100/g))}%"></i></div>`;
+    return `<div class="n">${esc(x.name)}</div><div class="v"><span>${a} /</span><input type="number" min="1" max="${sd}" value="${g}" id="goal-${x.id}" data-goal="${x.id}" aria-label="${esc(t('goalA',x.name))}"></div><div class="bar"><i style="width:${Math.min(100,Math.round(a*100/g))}%"></i></div>`;
   }).join('');
   $('an').innerHTML=rows||`<p class="empty">${t('anEmpty')}</p>`;
   const tdone=days.reduce((s,d)=>s+(S.tasks[d]||[]).filter(o=>o.done).length,0);
-  $('kpi').innerHTML=`<div><span class="big a">${goal?Math.round(act*100/goal):0}%</span>${t('kGoal')}</div><div><span class="big">${act}</span>${t('kHab')}</div><div><span class="big">${tdone}</span>${t('kTasks')}</div>`;
+  const focus=days.reduce((s,d)=>s+(S.focus?.[d]||0),0);
+  const pm=parse(ym+'-01');pm.setMonth(pm.getMonth()-1);
+  const r1=monthRate(ym),r0=monthRate(key(pm).slice(0,7));
+  const vs=r1!==null&&r0!==null?Math.round(r1-r0):null;
+  $('kpi').innerHTML=`<div><span class="big a">${goal?Math.round(act*100/goal):0}%</span>${t('kGoal')}</div><div><span class="big">${act}</span>${t('kHab')}</div><div><span class="big">${tdone}</span>${t('kTasks')}</div><div><span class="big">${dur(focus)}</span>${t('stFocus')}</div>${vs!==null?`<div><span class="big${vs>=0?' a':''}" dir="ltr">${vs>0?'+':''}${vs}</span>${t('stVs')}</div>`:''}`;
   $('days').innerHTML=days.map(d=>{const s=d>td?{p:0}:dayScore(d);return `<div class="${s.p?'':'z'}" style="height:${Math.max(s.p,1)}%" title="${+d.slice(8)} : ${s.p}%"></div>`}).join('');
   $('dlab').innerHTML=`<span>1</span><span>${Math.ceil(n/2)}</span><span>${n}</span>`;
+  $('wk').innerHTML=[6,5,4,3,2,1,0].map(i=>{const d=addDays(td,-i),s=dayScore(d);return `<div><b>${s.total?s.p+'%':''}</b><i style="height:${Math.max(s.p,2)}%"></i>${esc(dayName(wdOf(d),'short'))}</div>`}).join('');
+  const bs=S.habits.map(x=>[x,bestStreak(x)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  $('best').innerHTML=bs.length?bs.map(([x,n])=>`<li><span>${esc(x.name)}</span><span><b>${n}</b> ${t('stDays')}</span></li>`).join(''):`<p class="empty">${t('stNone')}</p>`;
 }
 
-// ---------- Planning ----------
-const DEF={wake:'07:00',bed:'23:00',lunch:'13:00',dinner:'20:00',session:50,brk:10,goalW:3,goalWe:5,remind:5,until:'',kinds:['cours','etude','pause','repas','routine']};
+// ===================== Prières (calcul hors ligne) =====================
+const rad=Math.PI/180,sin=d=>Math.sin(d*rad),cos=d=>Math.cos(d*rad),tan=d=>Math.tan(d*rad),asin=x=>Math.asin(x)/rad,acos=x=>Math.acos(Math.max(-1,Math.min(1,x)))/rad,atan2=(y,x)=>Math.atan2(y,x)/rad,acot=x=>Math.atan(1/x)/rad;
+const fixA=a=>a-360*Math.floor(a/360),fixH=a=>a-24*Math.floor(a/24);
+function prayerTimes(dk,lat,lng){
+  const d0=parse(dk),Y=d0.getFullYear(),M=d0.getMonth()+1,D=d0.getDate();
+  const jd=Date.UTC(Y,M-1,D,12)/864e5+2440587.5,n=jd-2451545;
+  const g=fixA(357.529+0.98560028*n),q=fixA(280.459+0.98564736*n),L=fixA(q+1.915*sin(g)+0.02*sin(2*g)),e=23.439-0.00000036*n;
+  const RA=fixH(atan2(cos(e)*sin(L),cos(L))/15),eqt=q/15-RA,dec=asin(sin(e)*sin(L));
+  const noon=fixH(12-eqt)-lng/15;
+  const T=a=>acos((-sin(a)-sin(dec)*sin(lat))/(cos(dec)*cos(lat)))/15;
+  const asrA=-acot(1+tan(Math.abs(lat-dec)));
+  const hrs={fajr:noon-T(19),sunrise:noon-T(0.833),dhuhr:noon+5/60,asr:noon+T(asrA),maghrib:noon+T(0.833)+5/60,isha:noon+T(17)};
+  const out={};
+  for(const k in hrs){const ms=Date.UTC(Y,M-1,D)+hrs[k]*36e5,x=new Date(ms);out[k]=x.getHours()*60+x.getMinutes()+(x.getSeconds()>=30?1:0)}
+  return out;
+}
+const PR=['fajr','dhuhr','asr','maghrib','isha'];
+function cityOf(){const p=P().set.prayer;return CITIES.find(c=>c[0]===p.city)||CITIES[0]}
+function renderPrayers(){
+  const p=P().set.prayer,c=cityOf(),pt=prayerTimes(today(),c[3],c[4]),nm=nowMin();
+  $('pr-on').checked=!!p.on;$('pr-city').value=c[0];$('pr-notif').checked=!!p.notif;
+  const ks=['fajr','sunrise','dhuhr','asr','maghrib','isha'],nx=ks.find(k=>k!=='sunrise'&&pt[k]>nm);
+  $('ptimes').innerHTML=ks.map(k=>`<div class="${k===nx?'nx':''}"><b>${fmt(pt[k])}</b>${esc(t('pr_'+k))}</div>`).join('');
+}
+
+// ===================== Planning =====================
+const DEF={wake:'07:00',bed:'23:00',lunch:'13:00',dinner:'20:00',session:50,brk:10,goalW:3,goalWe:5,remind:5,until:'',kinds:['cours','etude','pause','repas','routine'],notifOn:false,prayer:{on:false,city:'casablanca',notif:true}};
 const ORDER=[1,2,3,4,5,6,0];
 const KINDS=[['cours','kCours'],['etude','kEtude'],['pause','kPause'],['repas','kRepas'],['routine','kRoutine']];
-function P(){S.plan=S.plan||{};S.plan.set={...DEF,...(S.plan.set||{})};S.plan.courses=Array.isArray(S.plan.courses)?S.plan.courses:[];return S.plan}
-const toM=s=>{const[h,m]=String(s||'0:0').split(':').map(Number);return (h||0)*60+(m||0)};
-const fmt=m=>{m=((m%1440)+1440)%1440;return pad(Math.floor(m/60))+':'+pad(m%60)};
-const dur=m=>m>=60?`${Math.floor(m/60)} ${t('h')}${m%60?' '+pad(m%60):''}`:`${m} ${t('min')}`;
+function P(){S.plan=S.plan||{};S.plan.set={...DEF,...(S.plan.set||{})};S.plan.set.prayer={...DEF.prayer,...(S.plan.set.prayer||{})};S.plan.courses=Array.isArray(S.plan.courses)?S.plan.courses:[];return S.plan}
+function fix(){P();S.exams=Array.isArray(S.exams)?S.exams:[];S.focus=S.focus||{};if(!S.created)S.created=today()}
 let pwd=new Date().getDay(),newDays=[1],aiItems=[];
-// Titre d'un bloc dans la langue choisie (les anciens titres enregistrés ne sont pas utilisés)
-const title=b=>b.k==='cours'?b.t:b.k==='etude'?t('bStudy')+(b.sub?' · '+b.sub:''):t(b.l);
+const title=b=>b.k==='cours'?b.t:b.k==='etude'?t('bStudy')+(b.sub?' · '+b.sub:''):b.k==='priere'?t('prBlock',t(b.l)):t(b.l);
+const upcomingExams=()=>(S.exams||[]).filter(e=>e.date>=today()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
 
-function gen(wd){
+function gen(wd,dk){
   const st=P().set,W=toM(st.wake);let B=toM(st.bed);if(B<=W)B+=1440;
   const ses=Math.max(15,+st.session||50),brk=Math.max(5,+st.brk||10);
+  const date=dk||addDays(today(),(wd-new Date().getDay()+7)%7);
   const cs=P().courses.filter(c=>c.days.includes(wd)).map(c=>({s:toM(c.start),e:toM(c.end),k:'cours',t:c.name})).filter(c=>c.e>c.s&&c.s>=W&&c.e<=B);
   let fx=[{s:W,e:W+30,k:'routine',l:'bWake'},...cs,{s:B-30,e:B,k:'routine',l:'bBed'}];
+  if(st.prayer.on){
+    const c=cityOf(),pt=prayerTimes(date,c[3],c[4]);
+    for(const k of PR){let a=pt[k],o,n=0;if(a<W)a+=1440;if(a<W+30||a+15>B-30)continue;while((o=fx.find(f=>f.k==='cours'&&a<f.e&&a+15>f.s))&&n++<10)a=o.e;fx.push({s:a,e:a+15,k:'priere',l:'pr_'+k})}
+  }
   for(const[l,v]of[['lunch',st.lunch],['dinner',st.dinner]]){
     let a=toM(v),o,n=0;if(a<W)a+=1440;
     while((o=fx.find(f=>a<f.e&&a+45>f.s))&&n++<20)a=o.e;
@@ -613,8 +894,11 @@ function gen(wd){
   }
   fx.sort((a,b)=>a.s-b.s);
   const clean=[];for(const f of fx){const p=clean[clean.length-1];if(p&&f.s<p.e)f.s=p.e;if(f.e>f.s)clean.push(f)}
+  // matières : examens proches d'abord (deux fois), puis cours du jour, puis les autres
+  const exS=[...new Set(upcomingExams().filter(e=>diffDays(date,e.date)>=0&&diffDays(date,e.date)<=14).map(e=>e.subject))];
   const tdy=[...new Set(cs.map(c=>c.t))],all=[...new Set(P().courses.map(c=>c.name))];
-  const subj=[...tdy,...all.filter(x=>!tdy.includes(x))];
+  const rest=[...tdy,...all.filter(x=>!tdy.includes(x))].filter(x=>!exS.includes(x));
+  const R=exS.length?[...exS.flatMap(x=>[x,x]),...rest.slice(0,Math.max(1,exS.length))]:rest;
   let rem=Math.round(((wd===0||wd===6)?+st.goalWe:+st.goalW)*60)||0;
   const out=[];let si=0;
   const add=(s,e,k,l,sub)=>{if(e>s)out.push({s,e,k,l,sub})};
@@ -624,7 +908,7 @@ function gen(wd){
     if(f.k==='cours'&&ge-x>=40){add(x,x+15,'pause','bPauseC');x+=15}
     while(rem>=20&&se-x>=25){
       const len=Math.min(ses,se-x,rem);
-      add(x,x+len,'etude','bStudy',subj.length?subj[si++%subj.length]:'');x+=len;rem-=len;
+      add(x,x+len,'etude','bStudy',R.length?R[si++%R.length]:'');x+=len;rem-=len;
       if(rem>=20&&se-x>=25+brk){add(x,x+brk,'pause','bPause');x+=brk}
     }
     if(ge-x>=10)add(x,ge,'libre','bFree');
@@ -634,13 +918,13 @@ function gen(wd){
   return {blocks:out,rem,sleep:W+1440-B};
 }
 function nowBlock(blocks){
-  const d=new Date();let m=d.getHours()*60+d.getMinutes();
+  let m=nowMin();
   if(m<blocks[0].s)m+=1440;
   const i=blocks.findIndex(b=>m>=b.s&&m<b.e);
   return i<0?null:{i,b:blocks[i],n:blocks[i+1],m};
 }
-const COL={cours:'var(--ink)',etude:'var(--acc)',repos:'var(--soft)',repas:'transparent',routine:'var(--line)',sommeil:'#1c1f3a'};
-const MLAB={cours:'mCours',etude:'mEtude',repos:'mRepos',repas:'mRepas',routine:'mRoutine',sommeil:'mSommeil'};
+const COL={cours:'var(--ink)',etude:'var(--acc)',repos:'var(--soft)',repas:'transparent',routine:'var(--line)',priere:'color-mix(in srgb,var(--acc) 45%,transparent)',sommeil:'#1c1f3a'};
+const MLAB={cours:'mCours',etude:'mEtude',repos:'mRepos',repas:'mRepas',routine:'mRoutine',priere:'mPriere',sommeil:'mSommeil'};
 
 function renderPlan(){
   const p=P(),st=p.set,td=new Date().getDay();
@@ -649,10 +933,10 @@ function renderPlan(){
   const nb=pwd===td?nowBlock(bl):null;
   if(nb){
     $('now').hidden=false;
-    $('now').innerHTML=`<span>${t('now')}</span><span class="big">${esc(title(nb.b))}</span><p>${esc(t('nowT',fmt(nb.b.e),dur(nb.b.e-nb.m)))}${nb.n?esc(t('nextT',title(nb.n),fmt(nb.n.s))):''}</p>`;
+    $('now').innerHTML=`<span>${t('now')}</span><span class="big">${esc(title(nb.b))}</span><p>${esc(t('nowT',fmt(nb.b.e),dur(nb.b.e-nb.m)))}${nb.n?esc(t('nextT',title(nb.n),fmt(nb.n.s))):''}</p>${nb.b.k==='etude'?`<button class="btn" data-act="pomo-blk">${t('pStart')}</button>`:''}`;
   }else $('now').hidden=true;
   $('tl').innerHTML=bl.map((b,i)=>{const d=b.e-b.s;return `<li><time>${fmt(b.s)}</time><div class="blk k-${b.k}${nb&&nb.i===i?' cur':''}" style="min-height:${Math.round(44+Math.min(d,180)*0.35)}px"><b>${esc(title(b))}</b><small dir="ltr" style="text-align:start">${fmt(b.s)} – ${fmt(b.e)} · ${dur(d)}</small></div></li>`}).join('');
-  const sum={cours:0,etude:0,repos:0,repas:0,routine:0,sommeil:0};
+  const sum={cours:0,etude:0,repos:0,repas:0,routine:0,priere:0,sommeil:0};
   for(const b of bl){const k=b.k==='pause'||b.k==='libre'?'repos':b.k;sum[k]+=b.e-b.s}
   const ks=Object.keys(sum).filter(k=>sum[k]);
   $('mix').innerHTML=ks.map(k=>`<i style="width:${sum[k]/14.4}%;background:${COL[k]};${k==='repas'?'box-shadow:inset 0 0 0 2px var(--ink)':''}" title="${t(MLAB[k])}"></i>`).join('');
@@ -664,11 +948,20 @@ function renderPlan(){
   $('pwarn').textContent=w.join(' ');
   $('totasks').hidden=pwd!==td||!bl.some(b=>b.k==='etude');
   $('c-days').innerHTML=ORDER.map(d=>`<button type="button" data-act="nd" data-d="${d}" aria-pressed="${newDays.includes(d)}">${esc(dayName(d,'short'))}</button>`).join('');
+  const sep=UI.lang==='ar'?'، ':', ';
   const cl=[...p.courses].sort((a,b)=>(ORDER.indexOf(a.days[0])-ORDER.indexOf(b.days[0]))||a.start.localeCompare(b.start));
-  $('clist').innerHTML=cl.length?cl.map(c=>`<li><div class="tx">${esc(c.name)}<small>${[...c.days].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b)).map(d=>esc(dayName(d,'short'))).join(UI.lang==='ar'?'، ':', ')} · ${esc(c.start)} – ${esc(c.end)}</small></div><button class="mini" data-act="cdel" data-id="${c.id}" aria-label="${esc(t('del')+' '+c.name)}">${ICON.del}</button></li>`).join(''):`<p class="empty">${t('noCourses')}</p>`;
+  $('clist').innerHTML=cl.length?cl.map(c=>`<li><div class="tx">${esc(c.name)}<small>${[...c.days].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b)).map(d=>esc(dayName(d,'short'))).join(sep)} · ${esc(c.start)} – ${esc(c.end)}</small></div><button class="mini" data-act="cdel" data-id="${c.id}" aria-label="${esc(t('del')+' '+c.name)}">${ICON.del}</button></li>`).join(''):`<p class="empty">${t('noCourses')}</p>`;
+  // examens
+  const subs=[...new Set(p.courses.map(c=>c.name))];
+  $('subjects').innerHTML=subs.map(s=>`<option value="${esc(s)}">`).join('');
+  const ue=upcomingExams(),tdk=today();
+  $('elist').innerHTML=ue.length?ue.map(e=>{const n=diffDays(tdk,e.date);return `<li><span class="cd">${esc(t('exCd')(n))}</span><div class="tx">${esc(e.subject)}<small>${esc(parse(e.date).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'}))}${e.time?' · '+esc(e.time):''}</small></div><button class="mini" data-act="edel" data-id="${e.id}" aria-label="${esc(t('del')+' '+e.subject)}">${ICON.del}</button></li>`}).join(''):`<p class="empty">${t('exNone')}</p>`;
+  if(!$('e-date').value)$('e-date').value=addDays(tdk,14);
+  renderPrayers();
   for(const k of['wake','bed','lunch','dinner','session','brk','goalW','goalWe','remind'])if(document.activeElement!==$('s-'+k))$('s-'+k).value=st[k];
-  $('s-until').value=st.until||addDays(today(),90);
+  $('s-until').value=st.until||addDays(tdk,90);
   $('kinds').innerHTML=KINDS.map(([k,l])=>`<label><input type="checkbox" id="k-${k}" data-kind="${k}" ${st.kinds.includes(k)?'checked':''}>${t(l)}</label>`).join('');
+  nativeStatus();
 }
 
 function render(){
@@ -677,36 +970,29 @@ function render(){
   if(view==='jour')renderDay();else if(view==='mois')renderMonth();else if(view==='plan')renderPlan();else renderSettings();
 }
 
-function finishEdit(kind,id,val){
-  val=val.trim();editing=null;
-  if(!val){render();return}
-  commit(()=>{if(kind==='t'){const o=tasksOf(cur).find(x=>x.id===id);if(o)o.text=val}else{const o=S.habits.find(x=>x.id===id);if(o)o.name=val}});
-}
-
+// ===================== Événements =====================
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act],[data-view]');if(!b)return;
-  if(b.dataset.view){view=b.dataset.view;editing=null;render();return}
+  if(b.dataset.view){view=b.dataset.view;render();scrollTo(0,0);return}
   const id=b.dataset.id,a=b.dataset.act;
   if(a==='ttog')commit(()=>{const o=tasksOf(cur).find(x=>x.id===id);o.done=!o.done});
   else if(a==='htog'||a==='cell'){const d=b.dataset.d||cur;commit(()=>{const c=[...checksOf(d)];const i=c.indexOf(id);i<0?c.push(id):c.splice(i,1);S.checks[d]=c})}
   else if(a==='tdel')commit(()=>{S.tasks[cur]=tasksOf(cur).filter(x=>x.id!==id)},t('tDel'));
-  else if(a==='hdel'){const h=S.habits.find(x=>x.id===id);ask(t('askHDel',h.name),()=>commit(()=>{S.habits=S.habits.filter(x=>x.id!==id);for(const d in S.checks)S.checks[d]=S.checks[d].filter(x=>x!==id)},t('hDel')))}
-  else if(a==='edit'){editing=b.dataset.kind+id;render()}
-  else if(a==='saveed'){finishEdit(b.dataset.kind,id,$('ed-'+id).value)}
+  else if(a==='hdel')delHabit(id);
+  else if(a==='topen')openEdit('t',id);
+  else if(a==='hopen')openEdit('h',id);
+  else if(a==='edd'){const d=+b.dataset.d,i=edDays.indexOf(d);i<0?edDays.push(d):edDays.splice(i,1);paintEdDays()}
   else if(a==='pwd'){pwd=+b.dataset.d;renderPlan()}
   else if(a==='nd'){const d=+b.dataset.d,i=newDays.indexOf(d);i<0?newDays.push(d):newDays.splice(i,1);b.setAttribute('aria-pressed',i<0)}
   else if(a==='cdel')commit(()=>{P().courses=P().courses.filter(x=>x.id!==id)},t('cDel'));
+  else if(a==='edel')commit(()=>{S.exams=S.exams.filter(x=>x.id!==id)},t('exDel'));
   else if(a==='ai-rep'||a==='ai-add'){const it=aiItems.map(c=>({id:uid(),...c}));commit(()=>{P().courses=a==='ai-rep'?it:[...P().courses,...it]},t('cAddedN',it.length));$('ai-res').innerHTML='';$('ai-msg').textContent=''}
-  else if(a==='lang'||a==='color'||a==='mode'){UI[a]=b.dataset.v;saveUI();applyUI();render()}
+  else if(a==='lang'||a==='color'||a==='mode'){UI[a]=b.dataset.v;saveUI();applyUI();render();syncNotifs()}
+  else if(a==='pomo-blk'){const nb=nowBlock(gen(new Date().getDay()).blocks);pomoStart(nb&&nb.b.k==='etude'?title(nb.b):'',nb&&nb.b.k==='etude'?nb.b.e-nowMin():0)}
 });
 document.addEventListener('keydown',e=>{
-  if(e.target.matches('input.ed')){
-    if(e.key==='Enter'){e.preventDefault();finishEdit(e.target.dataset.kind,e.target.dataset.id,e.target.value)}
-    else if(e.key==='Escape'){editing=null;render()}
-    return;
-  }
+  if(e.key==='Escape'){if(!$('edlg').hidden){$('edlg').hidden=true;edit=null;return}if(!$('dlg').hidden){$('dlg').hidden=true;return}}
   if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.target.matches('input,textarea')){e.preventDefault();undo()}
-  if(e.key==='Escape'&&!$('dlg').hidden)$('dlg').hidden=true;
 });
 document.addEventListener('change',e=>{
   const g=e.target.dataset.goal;
@@ -716,13 +1002,16 @@ document.addEventListener('change',e=>{
   const kd=e.target.dataset.kind;
   if(kd&&e.target.type==='checkbox'){const on=e.target.checked;commit(()=>{const ks=P().set.kinds.filter(x=>x!==kd);if(on)ks.push(kd);P().set.kinds=ks})}
 });
+$('pr-on').onchange=e=>commit(()=>{P().set.prayer.on=e.target.checked});
+$('pr-city').onchange=e=>commit(()=>{P().set.prayer.city=e.target.value});
+$('pr-notif').onchange=e=>commit(()=>{P().set.prayer.notif=e.target.checked});
 
 $('f-task').addEventListener('submit',e=>{e.preventDefault();const v=$('in-task').value.trim();if(!v)return;$('in-task').value='';commit(()=>{tasksOf(cur).push({id:uid(),text:v,done:false});delete S.seed});$('in-task').focus()});
-$('f-hab').addEventListener('submit',e=>{e.preventDefault();const v=$('in-hab').value.trim();if(!v)return;$('in-hab').value='';commit(()=>{S.habits.push({id:uid(),name:v,goal:dim(cur.slice(0,7)),from:cur});delete S.seed});$('in-hab').focus()});
-$('totasks').onclick=()=>{const td=today(),bl=gen(new Date().getDay()).blocks.filter(b=>b.k==='etude');commit(()=>{const ex=tasksOf(td).map(x=>x.text);for(const b of bl){const tx=`${fmt(b.s)} ${title(b)}`;if(!ex.includes(tx))tasksOf(td).push({id:uid(),text:tx,done:false})}},t('toTasksN',bl.length))};
+$('f-hab').addEventListener('submit',e=>{e.preventDefault();const v=$('in-hab').value.trim();if(!v)return;$('in-hab').value='';commit(()=>{S.habits.push({id:uid(),name:v,goal:31,from:cur});delete S.seed});$('in-hab').focus()});
+$('totasks').onclick=()=>{const td=today(),bl=gen(new Date().getDay()).blocks.filter(b=>b.k==='etude');commit(()=>{const ex=tasksOf(td).map(x=>x.text);for(const b of bl){const tx=title(b);if(!tasksOf(td).some(x=>x.text===tx&&x.time===fmt(b.s)))tasksOf(td).push({id:uid(),text:tx,time:fmt(b.s),cat:'etudes',done:false})}},t('toTasksN',bl.length))};
 $('carry').onclick=()=>{const nd=addDays(cur,1);commit(()=>{const left=tasksOf(cur).filter(x=>!x.done);S.tasks[cur]=tasksOf(cur).filter(x=>x.done);tasksOf(nd).push(...left)},t('carried'))};
-$('prev').onclick=()=>{cur=addDays(cur,-1);editing=null;render()};
-$('next').onclick=()=>{cur=addDays(cur,1);editing=null;render()};
+$('prev').onclick=()=>{cur=addDays(cur,-1);render()};
+$('next').onclick=()=>{cur=addDays(cur,1);render()};
 $('today').onclick=()=>{cur=today();render()};
 $('mprev').onclick=()=>{const d=parse(ym+'-01');d.setMonth(d.getMonth()-1);ym=key(d).slice(0,7);render()};
 $('mnext').onclick=()=>{const d=parse(ym+'-01');d.setMonth(d.getMonth()+1);ym=key(d).slice(0,7);render()};
@@ -732,10 +1021,179 @@ $('tundo').onclick=()=>{$('toast').hidden=true;undo()};
 $('dok').onclick=()=>{$('dlg').hidden=true;const f=pending;pending=null;f&&f()};
 $('dno').onclick=()=>{$('dlg').hidden=true;pending=null};
 
-// ---------- Fichiers ----------
+$('f-course').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('c-name').value.trim(),s=$('c-start').value,en=$('c-end').value;
+  if(!name){$('c-name').focus();return}
+  if(!s||!en||en<=s){toast(t('endAfter'));return}
+  if(!newDays.length){toast(t('pickDay'));return}
+  commit(()=>P().courses.push({id:uid(),name,days:[...newDays],start:s,end:en}),t('cAdded'));
+  $('c-name').value='';$('c-name').focus();
+});
+$('f-exam').addEventListener('submit',e=>{
+  e.preventDefault();
+  const s=$('e-name').value.trim(),d=$('e-date').value,tm=$('e-time').value;
+  if(!s||!d){toast(t('exNeed'));return}
+  commit(()=>S.exams.push({id:uid(),subject:s,date:d,time:tm||undefined}),t('exAdded'));
+  $('e-name').value='';$('e-time').value='';
+});
+
+// ===================== Minuteur Pomodoro =====================
+const PKEY='yajoura-pomo';
+let PO=null,audio=null;
+try{PO=JSON.parse(localStorage.getItem(PKEY)||'null')}catch(e){}
+const poSave=()=>{try{PO?localStorage.setItem(PKEY,JSON.stringify(PO)):localStorage.removeItem(PKEY)}catch(e){}};
+function beep(){
+  try{navigator.vibrate?.([300,150,300])}catch(e){}
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.35,0.7].forEach(o=>{const os=audio.createOscillator(),g=audio.createGain();os.frequency.value=880;os.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(0.25,audio.currentTime+o);g.gain.exponentialRampToValueAtTime(0.001,audio.currentTime+o+0.3);os.start(audio.currentTime+o);os.stop(audio.currentTime+o+0.3)});
+  }catch(e){}
+}
+function pomoStart(label,maxMin){
+  try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume?.()}catch(e){}
+  const st=P().set,w=Math.max(5,Math.min(+st.session||25,maxMin>=10?maxMin:999));
+  PO={phase:'work',label:label||'',work:w,brk:Math.max(3,+st.brk||5),end:Date.now()+w*6e4,left:null,count:0};
+  poSave();pomoPaint();pomoNotify();
+}
+function pomoNext(skipped){
+  if(!PO)return;
+  if(PO.phase==='work'){
+    if(!skipped){PO.count++;S.focus[today()]=(S.focus[today()]||0)+PO.work;save()}
+    PO.phase='brk';PO.end=Date.now()+PO.brk*6e4;PO.left=null;
+    if(!skipped){beep();sysNotify(t('pWorkEnd',PO.brk))}
+  }else{
+    PO.phase='work';PO.end=Date.now()+PO.work*6e4;PO.left=null;
+    if(!skipped){beep();sysNotify(t('pBreakEnd'))}
+  }
+  poSave();pomoPaint();pomoNotify();
+}
+function pomoPaint(){
+  const el=$('pomo');
+  if(!PO){el.hidden=true;return}
+  el.hidden=false;el.classList.toggle('brk',PO.phase==='brk');
+  const total=(PO.phase==='work'?PO.work:PO.brk)*6e4;
+  let left=PO.left??(PO.end-Date.now());
+  if(left<=0&&PO.left==null){pomoNext(false);return}
+  left=Math.max(0,left);
+  const s=Math.ceil(left/1000);
+  $('po-tm').textContent=`${pad(Math.floor(s/60))}:${pad(s%60)}`;
+  $('po-rg').style.width=(100-left*100/total)+'%';
+  $('po-ph').textContent=PO.phase==='work'?t('pWork'):t('pBreak');
+  $('po-lb').textContent=PO.label||t('pFree');
+  $('po-ct').textContent=t('pCount',PO.count,dur(S.focus?.[today()]||0));
+  $('po-hold').textContent=PO.left!=null?t('pResume'):t('pHold');
+  document.title=`${$('po-tm').textContent} · Yajoura`;
+}
+$('po-hold').onclick=()=>{if(!PO)return;if(PO.left!=null){PO.end=Date.now()+PO.left;PO.left=null}else{PO.left=PO.end-Date.now()}poSave();pomoPaint();pomoNotify()};
+$('po-skip').onclick=()=>pomoNext(true);
+$('po-stop').onclick=()=>{PO=null;poSave();pomoPaint();pomoNotify();document.title='Yajoura';render()};
+$('pomoBtn').onclick=()=>pomoStart('',0);
+setInterval(()=>{if(PO)pomoPaint()},1000);
+
+// ===================== Notifications =====================
+function sysNotify(m){
+  toast(m);
+  if(NATIVE)return;// l'appli Android programme déjà ses propres notifications
+  try{if(Notification.permission==='granted'){const o={body:m,icon:'icon-192.png'};navigator.serviceWorker?.controller?navigator.serviceWorker.ready.then(r=>r.showNotification('Yajoura',o)):new Notification('Yajoura',o)}}catch(e){}
+}
+async function pomoNotify(){
+  if(!LN)return;
+  try{
+    await LN.cancel({notifications:[{id:99001}]});
+    if(PO&&PO.left==null&&PO.end>Date.now())await LN.schedule({notifications:[{id:99001,channelId:'yajoura',title:'Yajoura',body:PO.phase==='work'?t('pWorkEnd',PO.brk):t('pBreakEnd'),smallIcon:'ic_stat_yajoura',schedule:{at:new Date(PO.end),allowWhileIdle:true}}]});
+  }catch(e){}
+}
+let syncT=null,lastSync=0;
+function syncNotifs(){if(!LN)return;clearTimeout(syncT);syncT=setTimeout(doSync,1200)}
+async function doSync(){
+  try{
+    const st=P().set;
+    const pend=await LN.getPending();
+    const old=(pend.notifications||[]).filter(n=>n.id!==99001).map(n=>({id:n.id}));
+    if(old.length)await LN.cancel({notifications:old});
+    if(!st.notifOn){lastSync=0;nativeStatus();return}
+    const list=[],rm=+st.remind||0,now=Date.now();
+    const base={channelId:'yajoura',title:'Yajoura',smallIcon:'ic_stat_yajoura'};
+    // blocs du planning, chaque semaine
+    for(const wd of ORDER){
+      gen(wd).blocks.forEach((b,i)=>{
+        const k=b.k==='libre'?'pause':b.k;
+        if(b.k==='sommeil'||b.k==='priere'||!st.kinds.includes(k))return;
+        let m=b.s-rm,w=wd;
+        if(m<0){m+=1440;w=(wd+6)%7}else if(m>=1440){m-=1440;w=(wd+1)%7}
+        list.push({...base,id:1000+wd*100+i,body:`${fmt(b.s)} · ${title(b)}`,schedule:{on:{weekday:w+1,hour:Math.floor(m/60),minute:m%60},allowWhileIdle:true}});
+      });
+    }
+    // tâches avec une heure
+    let n=0;
+    for(const d of Object.keys(S.tasks).filter(d=>d>=today()).sort()){
+      for(const o of S.tasks[d]){
+        if(o.done||!o.time||n>=80)continue;
+        const at=parse(d);at.setMinutes(toM(o.time));
+        if(at.getTime()>now)list.push({...base,id:5000+n++,body:`${o.time} · ${o.text}`,schedule:{at,allowWhileIdle:true}});
+      }
+    }
+    // examens : la veille à 20 h
+    S.exams.forEach((e,i)=>{const at=parse(addDays(e.date,-1));at.setHours(20);if(at.getTime()>now&&i<40)list.push({...base,id:7000+i,body:`${t('exam')} · ${e.subject} · ${t('exIn')(1)}${e.time?' '+e.time:''}`,schedule:{at,allowWhileIdle:true}})});
+    // prières des 7 prochains jours
+    if(st.prayer.notif){
+      const c=cityOf();let j=0;
+      for(let k=0;k<7;k++){const d=addDays(today(),k),pt=prayerTimes(d,c[3],c[4]);for(const p of PR){const at=parse(d);at.setMinutes(pt[p]);if(at.getTime()>now)list.push({...base,id:8000+j,body:`${t('pr_'+p)} · ${fmt(pt[p])}`,schedule:{at,allowWhileIdle:true}});j++}}
+    }
+    if(list.length)await LN.schedule({notifications:list});
+    lastSync=list.length;nativeStatus();
+  }catch(e){console.warn(e)}
+}
+async function nativeStatus(){
+  if(!LN)return;
+  try{
+    const p=await LN.checkPermissions();
+    const st=P().set;
+    $('n-enable').hidden=st.notifOn&&p.display==='granted';
+    $('n-status').textContent=p.display==='denied'?t('nDenied'):st.notifOn&&p.display==='granted'?t('nOn',lastSync):'';
+    const ex=await LN.checkExactNotificationSetting?.().catch(()=>null);
+    $('n-exact').hidden=!(st.notifOn&&ex&&ex.exact_alarm&&ex.exact_alarm!=='granted');
+  }catch(e){}
+}
+if(LN){
+  LN.createChannel?.({id:'yajoura',name:'Yajoura',description:'Rappels',importance:5,visibility:1,vibration:true}).catch(()=>{});
+  $('n-enable').onclick=async()=>{
+    try{const r=await LN.requestPermissions();if(r.display==='granted'){commit(()=>{P().set.notifOn=true});const ex=await LN.checkExactNotificationSetting?.().catch(()=>null);if(ex&&ex.exact_alarm!=='granted')await LN.changeExactNotificationSetting?.()}nativeStatus()}catch(e){}
+  };
+  $('n-exact').onclick=()=>LN.changeExactNotificationSetting?.().then(nativeStatus).catch(()=>{});
+  $('n-test').onclick=async()=>{try{await LN.requestPermissions();await LN.schedule({notifications:[{id:99002,channelId:'yajoura',title:'Yajoura',body:t('nTestBody'),smallIcon:'ic_stat_yajoura',schedule:{at:new Date(Date.now()+3000),allowWhileIdle:true}}]})}catch(e){}};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncNotifs();render()}});
+}
+
+// alertes dans la page (web) : début de bloc et tâches à l'heure
+let lastBlk=null,lastTaskMin=null;
+if(!NATIVE&&'Notification' in window)$('nrow').hidden=false;
+$('notif').onclick=async()=>{
+  try{const r=await Notification.requestPermission();$('nnote').textContent=r==='granted'?t('notifOn'):t('notifOff')}
+  catch(e){$('nnote').textContent=t('notifNA')}
+};
+function tick(){
+  if(!S)return;
+  const nb=nowBlock(gen(new Date().getDay()).blocks),id=nb?nb.b.s+'|'+nb.b.k:null;
+  if(lastBlk!==null&&id&&id!==lastBlk&&!NATIVE)sysNotify(t('alert',title(nb.b),fmt(nb.b.e)));
+  lastBlk=id;
+  const hm=fmt(nowMin());
+  if(hm!==lastTaskMin){lastTaskMin=hm;if(!NATIVE)for(const o of tasksOf(today()))if(!o.done&&o.time===hm)sysNotify(t('taskNow',o.text))}
+  if(view==='plan'&&document.activeElement?.tagName!=='INPUT'&&document.activeElement?.tagName!=='SELECT')renderPlan();
+}
+setInterval(tick,20000);
+
+// ===================== Fichiers et sauvegarde =====================
 let dlNs=null;
 window.claude?.use?.('downloads').then(x=>dlNs=x).catch(()=>{});
+async function nativeShare(name,data){
+  const{Filesystem,Share}=CAP.Plugins;
+  const r=await Filesystem.writeFile({path:name,data,directory:'CACHE',encoding:'utf8'});
+  await Share.share({title:name,files:[r.uri]});
+}
 async function saveFile(name,data,type,note){
+  if(NATIVE){try{await nativeShare(name,data);note.textContent=t('shared');return true}catch(e){note.textContent=t('fNA');return false}}
   if(dlNs){
     try{await dlNs.save({filename:name,data});note.textContent=t('fSaved');return true}
     catch(e){note.textContent=e.code==='declined'?t('fDecl'):e.code==='host_unavailable'?t('fHost'):t('fNA');return false}
@@ -757,7 +1215,7 @@ function icsText(){
     const d0=addDays(t0,(wd-td+7)%7);
     gen(wd).blocks.forEach((b,i)=>{
       const k=b.k==='libre'?'pause':b.k;
-      if(b.k==='sommeil'||!st.kinds.includes(k))return;
+      if(b.k==='sommeil'||b.k==='priere'||!st.kinds.includes(k))return;
       c++;
       L.push('BEGIN:VEVENT',`UID:${BY[wd]}-${i}-${stamp}@yajoura`,`DTSTAMP:${stamp}`,`DTSTART:${dt(d0,b.s)}`,`DTEND:${dt(d0,b.e)}`,`RRULE:FREQ=WEEKLY;UNTIL=${U}`,fold('SUMMARY:'+tx(title(b))),
         'BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+tx(title(b))),`TRIGGER:${rm?'-PT'+rm+'M':'PT0M'}`,'END:VALARM','END:VEVENT');
@@ -768,17 +1226,24 @@ function icsText(){
 }
 $('ics').onclick=async()=>{const r=icsText();if(!r.count){$('icsnote').textContent=t('icsNone');return}if(await saveFile(`yajoura-planning-${today()}.ics`,r.text,'text/calendar',$('icsnote')))$('icsnote').textContent+=t('icsCount',r.count)};
 
-$('f-course').addEventListener('submit',e=>{
-  e.preventDefault();
-  const name=$('c-name').value.trim(),s=$('c-start').value,en=$('c-end').value;
-  if(!name){$('c-name').focus();return}
-  if(!s||!en||en<=s){toast(t('endAfter'));return}
-  if(!newDays.length){toast(t('pickDay'));return}
-  commit(()=>P().courses.push({id:uid(),name,days:[...newDays],start:s,end:en}),t('cAdded'));
-  $('c-name').value='';$('c-name').focus();
-});
+const dump=()=>JSON.stringify(S);
+const backedUp=()=>{S.lastBackup=today();save();renderSettings()};
+$('dl').onclick=async()=>{if(await saveFile(`yajoura-${today()}.json`,dump(),'application/json',$('expnote')))backedUp()};
+$('share').onclick=async()=>{
+  if(NATIVE){if(await saveFile(`yajoura-${today()}.json`,dump(),'application/json',$('expnote')))backedUp();return}
+  try{await navigator.share({files:[new File([dump()],`yajoura-${today()}.json`,{type:'application/json'})],title:'Yajoura'});$('expnote').textContent=t('shared');backedUp()}catch(e){}
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(dump());$('expnote').textContent=t('copied');backedUp()}catch(err){$('paste').value=dump();$('expnote').textContent=t('copyFail')}};
+function importText(txt){
+  let o;try{o=JSON.parse(txt)}catch(err){toast(t('invalid'));return}
+  if(!valid(o)){toast(t('notBackup'));return}
+  ask(t('askImp'),()=>{commit(()=>{S=o;fix()},t('imported'));$('paste').value=''});
+}
+$('imp').onclick=()=>importText($('paste').value);
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(importText);e.target.value=''};
+$('reset').onclick=()=>ask(t('askReset'),()=>commit(()=>{S={v:1,habits:[],checks:{},tasks:{}};fix()},t('erased')));
 
-// Lire une photo ou un texte d'emploi du temps (seulement dans Claude, avec internet)
+// ===================== Lecture d'emploi du temps (Claude, en ligne) =====================
 let sample=null;
 window.claude?.use?.('sample').then(async x=>{
   if(!x)return;sample=x;
@@ -813,47 +1278,16 @@ Exemple : [{"name":"Anatomie","day":1,"start":"08:30","end":"10:30"}]${txt?'\n\n
   }finally{$('ai-go').disabled=false}
 };
 
-// Alertes pendant que l'appli est ouverte
-let lastBlk=null;
-if('Notification' in window)$('nrow').hidden=false;
-$('notif').onclick=async()=>{
-  try{const r=await Notification.requestPermission();$('nnote').textContent=r==='granted'?t('notifOn'):t('notifOff')}
-  catch(e){$('nnote').textContent=t('notifNA')}
-};
-function tick(){
-  if(!S)return;
-  const nb=nowBlock(gen(new Date().getDay()).blocks),id=nb?nb.b.s+'|'+nb.b.k:null;
-  if(lastBlk!==null&&id&&id!==lastBlk){
-    const m=t('alert',title(nb.b),fmt(nb.b.e));
-    toast(m);
-    try{if(Notification.permission==='granted'){const o={body:m,icon:'icon-192.png'};navigator.serviceWorker?.controller?navigator.serviceWorker.ready.then(r=>r.showNotification('Yajoura',o)):new Notification('Yajoura',o)}}catch(e){}
-  }
-  lastBlk=id;
-  if(view==='plan'&&document.activeElement?.tagName!=='INPUT')renderPlan();
-}
-setInterval(tick,30000);
-
-// ---------- Sauvegarde ----------
-const dump=()=>JSON.stringify(S);
-$('dl').onclick=()=>saveFile(`yajoura-${today()}.json`,dump(),'application/json',$('expnote'));
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(dump());$('expnote').textContent=t('copied')}catch(err){$('paste').value=dump();$('expnote').textContent=t('copyFail')}};
-function importText(txt){
-  let o;try{o=JSON.parse(txt)}catch(err){toast(t('invalid'));return}
-  if(!valid(o)){toast(t('notBackup'));return}
-  ask(t('askImp'),()=>{commit(()=>{S=o;P()},t('imported'));$('paste').value=''});
-}
-$('imp').onclick=()=>importText($('paste').value);
-$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(importText);e.target.value=''};
-$('reset').onclick=()=>ask(t('askReset'),()=>commit(()=>{S={v:1,habits:[],checks:{},tasks:{}};P()},t('erased')));
-
-addEventListener('claude:export',e=>e.detail.setRows('#tasks',tasksOf(cur).map(o=>({[t('eDate')]:cur,[t('eTask')]:o.text,[t('eDone')]:o.done?t('eYes'):t('eNo')}))));
+addEventListener('claude:export',e=>e.detail.setRows('#tasks',tasksOf(cur).map(o=>({[t('eDate')]:cur,[t('eTask')]:o.text,[t('fTime')]:o.time||'',[t('fCat')]:o.cat?t('cat_'+o.cat):'',[t('fNote')]:o.note||'',[t('eDone')]:o.done?t('eYes'):t('eNo')}))));
 
 let lastToday=today();
-setInterval(()=>{const x=today();if(x!==lastToday){if(cur===lastToday)cur=x;lastToday=x;render()}},60000);
+setInterval(()=>{const x=today();if(x!==lastToday){if(cur===lastToday)cur=x;lastToday=x;render();syncNotifs()}},60000);
 
 function start(d){
-  S=load()||(d&&valid(d.S)?d.S:null)||seed();P();save();
+  S=load()||(d&&valid(d.S)?d.S:null)||seed();fix();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   cur=today();ym=cur.slice(0,7);applyUI();render();
+  syncNotifs();
   window.claude?.hot?.snapshot?.(()=>({S}));
 }
 const hot=window.claude?.hot;
@@ -861,7 +1295,7 @@ hot?.ready?hot.ready(start):start(hot?.data??{});
 }
 </script>
 <script>
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude&&!window.Capacitor)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>

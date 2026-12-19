@@ -1,5 +1,5 @@
 // Garde l'appli disponible sans connexion.
-const CACHE = 'yajoura-v2';
+const CACHE = 'yajoura-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

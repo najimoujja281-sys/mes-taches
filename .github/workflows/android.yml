@@ -1,0 +1,70 @@
+# Construit l'appli Android (APK) et la publie dans les Releases du dépôt.
+name: Appli Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Fichiers de l'appli
+        run: |
+          mkdir -p www
+          cp index.html manifest.webmanifest icon-192.png icon-512.png apple-touch-icon.png www/
+
+      - name: Projet Android
+        run: |
+          npx cap add android
+          cp -r android-res/mipmap-* android-res/drawable-* android/app/src/main/res/
+          find android/app/src/main/res -name splash.png -exec cp android-res/splash.png {} \;
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />#' $M
+          grep -n "permission" $M
+          G=android/app/build.gradle
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" $G
+          grep -n "version" $G
+          npx cap sync android
+
+      - name: Construire l'APK
+        run: |
+          mkdir -p ~/.android
+          cp android-debug.keystore ~/.android/debug.keystore
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../yajoura.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yajoura-apk
+          path: yajoura.apk
+
+      - name: Publier la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.${{ github.run_number }}" yajoura.apk \
+            --title "Yajoura 1.${{ github.run_number }}" \
+            --notes "Télécharge yajoura.apk sur ton téléphone Android et installe-le." \
+            --latest

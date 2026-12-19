@@ -1,0 +1,14 @@
+{
+  "appId": "com.yajoura.app",
+  "appName": "Yajoura",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#ffffff"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_yajoura",
+      "iconColor": "#ff4a1c"
+    }
+  }
+}
