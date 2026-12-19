@@ -1,0 +1,12 @@
+{
+  "appId": "com.jetarena.game",
+  "appName": "Jet Arena",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http"
+  },
+  "android": {
+    "backgroundColor": "#10131d",
+    "allowMixedContent": true
+  }
+}

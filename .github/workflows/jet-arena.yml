@@ -1,0 +1,90 @@
+# Construit le jeu Jet Arena pour Android (APK) et le publie dans la release « jet-arena » du dépôt.
+name: Jeu Jet Arena
+
+on:
+  push:
+    paths:
+      - 'jet-arena/**'
+      - '.github/workflows/jet-arena.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jet-arena-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: jet-arena
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Fichiers du jeu
+        run: |
+          mkdir -p www
+          cp -r index.html manifest.webmanifest icon-192.png icon-512.png icon-maskable-512.png js www/
+
+      - name: Projet Android
+        run: |
+          npx cap add android
+          J=android/app/src/main/java/com/jetarena/game
+          ls $J
+          cp native/LanServer.java native/LanPlugin.java native/MainActivity.java $J/
+          cp -r android-res/mipmap-* android/app/src/main/res/
+          find android/app/src/main/res -name splash.png -exec cp android-res/splash.png {} \;
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#&\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />\n    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />#' $M
+          sed -i 's#<application#<application android:usesCleartextTraffic="true"#' $M
+          sed -i 's#android:name=".MainActivity"#android:name=".MainActivity"\n            android:screenOrientation="sensorLandscape"#' $M
+          cat $M
+          G=android/app/build.gradle
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" $G
+          grep -n "version" $G
+          npx cap sync android
+
+      - name: Construire l'APK
+        run: |
+          mkdir -p ~/.android
+          cp ../android-debug.keystore ~/.android/debug.keystore
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk ../jet-arena.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jet-arena-apk
+          path: jet-arena/jet-arena.apk
+
+      # Release à part (tag fixe « jet-arena ») : le lien de téléchargement ne change pas,
+      # et la release « latest » de Yajoura n'est pas touchée.
+      - name: Publier l'APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Jet Arena 1.${{ github.run_number }}"
+          if gh release view jet-arena >/dev/null 2>&1; then
+            gh release upload jet-arena jet-arena.apk --clobber
+            gh release edit jet-arena --title "$TITLE" --latest=false
+          else
+            gh release create jet-arena jet-arena.apk --target "${{ github.sha }}" --title "$TITLE" --latest=false \
+              --notes "Télécharge jet-arena.apk sur ton téléphone Android et installe-le. Pour jouer entre amis : tout le monde sur le même Wi-Fi (ou le partage de connexion d'un téléphone), un joueur crée la salle, les autres appuient sur Rejoindre."
+          fi

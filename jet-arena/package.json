@@ -1,0 +1,11 @@
+{
+  "name": "jet-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jet Arena : jeu de tir en jetpack, solo contre des robots ou entre amis sur le même Wi-Fi",
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/cli": "9.2.0",
+    "@capacitor/core": "9.2.0"
+  }
+}

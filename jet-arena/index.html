@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Jet Arena</title>
+<meta name="description" content="Jet Arena : jeu de tir en jetpack, en solo contre des robots ou entre amis sur le même Wi-Fi, sans internet.">
+<meta name="theme-color" content="#10131d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#10131d;--panel:#1a2030;--panel2:#232a3d;--line:#2f3850;--ink:#f3f5fa;--mute:#9aa4bb;--acc:#ffb02e;--red:#ff5247;--blue:#3b8cff;--ok:#3ddc84;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#cv{position:fixed;inset:0;display:block;touch-action:none;background:#000}
+#ui{position:fixed;inset:0;overflow:auto;background:radial-gradient(120% 90% at 80% 0%,#3a2140 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#173250 0%,transparent 60%),var(--bg);padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#ui.ingame{background:none;pointer-events:none;overflow:hidden}
+#ui.ingame .ov{pointer-events:auto}
+.screen{max-width:980px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:12px}
+h1,h2,h3{margin:0;line-height:1.1}
+h2{font-size:22px;font-weight:800}
+h3{font-size:14px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+[dir=rtl] h3{text-transform:none;letter-spacing:0}
+.top{display:flex;align-items:center;gap:10px}
+.top h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;background:var(--panel2);font-weight:700;border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(180deg,#ffc24f,#ff9a1f);color:#26170a;border:0;box-shadow:0 4px 0 #b4640d}
+.btn.small{min-height:38px;padding:6px 12px;font-size:13px}
+.note{color:var(--mute);font-size:13px;margin:4px 0}
+.warn{color:#ffb4a8;font-size:13px}
+/* menu */
+#s-menu{justify-content:center}
+.home{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:center}
+@media (max-width:620px){.home{grid-template-columns:1fr}}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:64px;height:64px;flex:none;filter:drop-shadow(0 6px 14px #ff8a1f55)}
+.logo h1{font-size:clamp(34px,6vw,52px);font-weight:900;letter-spacing:.02em;font-style:italic;background:linear-gradient(180deg,#fff 30%,#ffc861);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--mute);margin:6px 0 14px}
+.field{display:flex;flex-direction:column;gap:4px;max-width:340px}
+.field label,#set-box label,#lobby-set label{font-size:12px;color:var(--mute);font-weight:700}
+input[type=text]{background:#0c0f17;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;user-select:text;-webkit-user-select:text}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:start;min-height:78px;justify-content:center}
+.choice b{font-size:18px;font-weight:800}
+.choice span{color:var(--mute);font-size:13px}
+.choice:active{transform:scale(.98)}
+.choice.hl{background:linear-gradient(160deg,#3a2a12,#22283a);border-color:#ffb02e88}
+.choice.hl b{color:var(--acc)}
+#webroom{padding:12px 14px;border-radius:14px;background:#123422;border:1px solid #2fbf6b88;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#webroom b{flex:1}
+/* salon */
+.cols{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;flex:1;min-height:0}
+@media (max-width:640px){.cols{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+#lobby-set{display:grid;grid-template-columns:auto 1fr;gap:7px 12px;align-items:center;align-content:start}
+#lobby-set .note{grid-column:1/-1}
+#lobby-set.ro button{pointer-events:none}
+#lobby-set.ro .seg button:not(.on){opacity:.45}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:#0f131d;border-radius:12px;padding:4px}
+.seg button{flex:1;min-height:36px;padding:4px 8px;border-radius:9px;font-weight:700;font-size:13px;color:var(--mute);white-space:nowrap}
+.seg button.on{background:var(--panel2);color:var(--ink);box-shadow:inset 0 0 0 1px #ffb02e99}
+.maps{display:flex;gap:8px}
+.mapc{flex:1;border-radius:12px;padding:4px;background:#0f131d;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);border:2px solid transparent}
+.mapc canvas{width:100%;height:auto;max-height:44px;object-fit:cover;border-radius:8px;display:block}
+.mapc.on{border-color:var(--acc);color:var(--ink)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:44px;height:38px;border-radius:10px;background:var(--panel2);font-size:22px;font-weight:800;border:1px solid var(--line)}
+.step b{min-width:28px;text-align:center;font-size:18px}
+.side{display:flex;flex-direction:column;gap:12px}
+#lobby-players ul{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:4px}
+#lobby-players li{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:#0f131d;font-weight:600;overflow:hidden;white-space:nowrap}
+#lobby-players li em{color:var(--mute);font-style:normal;font-weight:500;font-size:12px}
+#lobby-players li i,.boardx i,#end-board i,#board i{width:12px;height:12px;border-radius:4px;flex:none;display:inline-block}
+#lobby-players li.botrow{color:var(--mute);background:none;font-size:13px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.teamcol h3{padding:4px 0}
+.teamcol .btn{width:100%;margin-top:4px}
+.teamcol.t0 h3{color:var(--red)}
+.teamcol.t1 h3{color:var(--blue)}
+#lobby-info p{margin:4px 0;font-size:13px}
+.addr{display:inline-block;padding:2px 8px;border-radius:7px;background:#0c0f17;color:var(--acc);font-size:15px;direction:ltr;user-select:text;-webkit-user-select:text}
+.bottom{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:0;padding:8px 0 2px;background:linear-gradient(transparent,var(--bg) 35%)}
+#lobby-wait{color:var(--mute);font-weight:700}
+/* rejoindre */
+#rooms{display:flex;flex-direction:column;gap:8px}
+.room{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:start;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.room b{font-size:17px}
+.room span{color:var(--mute);font-size:13px;grid-column:1}
+.room small{grid-row:1/3;grid-column:2;align-self:center;color:var(--acc);direction:ltr}
+.row{display:flex;gap:8px;align-items:center}
+/* superpositions */
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0c14b3;padding:16px;z-index:5}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;max-width:620px;width:100%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.panel .btn{width:100%}
+#pause .panel{max-width:320px}
+#board{z-index:4}
+#board .panel{display:grid;grid-template-columns:1fr;gap:10px}
+#board .panel:has(.bt){grid-template-columns:1fr 1fr}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--mute);font-size:11px;font-weight:700;text-align:center;padding:2px 6px}
+td{padding:5px 6px;text-align:center;border-top:1px solid #ffffff10;font-weight:700}
+td:first-child{text-align:start;display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;overflow:hidden}
+td em{color:var(--mute);font-style:normal;font-size:11px;font-weight:500}
+tr.me td{color:var(--acc)}
+.bt h3{display:flex;justify-content:space-between}
+.bt.t0 h3{color:var(--red)}
+.bt.t1 h3{color:var(--blue)}
+.bt h3 b{color:var(--ink);font-size:18px}
+#end-board{display:grid;gap:10px}
+#end-board:has(.bt){grid-template-columns:1fr 1fr}
+#endbox h2{font-size:28px;text-align:center}
+#toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);background:#000c;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:9;font-weight:600;max-width:90vw;text-align:center;pointer-events:none}
+#rotate{position:fixed;inset:0;z-index:8;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-size:20px;font-weight:800;text-align:center;padding:20px}
+#rotate svg{width:80px;height:80px;animation:turn 1.6s ease-in-out infinite}
+@keyframes turn{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){body.playing:not(.native) #rotate{display:flex}}
+@media (max-height:420px){.screen{gap:8px}.card{padding:10px 12px}.choice{min-height:64px;padding:10px 14px}.logo svg{width:48px;height:48px}.tag{margin:4px 0 8px}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="ui">
+
+  <section class="screen" id="s-menu">
+    <div class="home">
+      <div>
+        <div class="logo">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="16" fill="#1f2638"/><path d="M24 44 L29 60 L34 44 Z" fill="url(#lg)"/><rect x="20" y="20" width="14" height="24" rx="5" fill="#3b8cff"/><rect x="34" y="18" width="12" height="20" rx="5" fill="#ff5247"/><circle cx="40" cy="14" r="7" fill="#ff5247"/><rect x="38" y="12" width="8" height="4" rx="2" fill="#1d2430"/><rect x="44" y="27" width="14" height="4" rx="2" fill="#e7ebf3"/></svg>
+          <h1>Jet Arena</h1>
+        </div>
+        <p class="tag" data-t="tagline"></p>
+        <div class="field">
+          <label for="name" data-t="yourName"></label>
+          <input type="text" id="name" maxlength="14" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <div>
+        <div id="webroom" hidden><b id="webroom-name"></b><button class="btn main" id="b-webjoin" data-t="joinThis"></button></div>
+        <div class="choices">
+          <button class="choice hl" id="b-solo"><b data-t="solo"></b><span data-t="soloSub"></span></button>
+          <button class="choice" id="b-host"><b data-t="host"></b><span data-t="hostSub"></span></button>
+          <button class="choice" id="b-join"><b data-t="join"></b><span data-t="joinSub"></span></button>
+          <button class="choice" id="b-settings"><b data-t="settings"></b><span>FR · العربية · EN</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-lobby" hidden>
+    <div class="top"><h2 id="lobby-title"></h2><button class="btn small" id="lobby-leave" data-t="leave"></button></div>
+    <div class="cols">
+      <div class="card" id="lobby-set"></div>
+      <div class="side">
+        <div class="card" id="lobby-players"></div>
+        <div class="card" id="lobby-info" hidden></div>
+      </div>
+    </div>
+    <div class="bottom"><span id="lobby-wait" data-t="waitHost"></span><button class="btn main" id="lobby-go" data-t="start"></button></div>
+  </section>
+
+  <section class="screen" id="s-join" hidden>
+    <div class="top"><h2 data-t="join"></h2><button class="btn small" data-back data-t="back"></button></div>
+    <div class="card" id="join-search"><div id="rooms"></div></div>
+    <div class="card" id="join-web"><p class="note" data-t="webJoin"></p><a class="btn" id="get-app2" data-t="getApp"></a></div>
+    <div class="card">
+      <label class="note" for="ip" data-t="manual"></label>
+      <div class="row"><input type="text" id="ip" placeholder="192.168.1.10" inputmode="url" autocomplete="off" spellcheck="false"><button class="btn" id="ip-go" data-t="connect"></button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-needapp" hidden>
+    <div class="top"><h2 data-t="host"></h2><button class="btn small" data-back data-t="back"></button></div>
+    <div class="card"><p data-t="needApp"></p><p class="note" data-t="roomHelp"></p><a class="btn main" id="get-app" data-t="getApp"></a></div>
+  </section>
+
+  <section class="screen" id="s-settings" hidden>
+    <div class="top"><h2 data-t="settings"></h2><button class="btn small" data-back data-t="back"></button></div>
+    <div class="card" id="set-box"></div>
+  </section>
+
+  <section class="screen" id="s-game" hidden></section>
+
+  <div class="ov" id="pause" hidden><div class="panel">
+    <button class="btn main" id="p-resume" data-t="resume"></button>
+    <button class="btn" id="p-board" data-t="scoreboard"></button>
+    <button class="btn" id="p-end" data-t="endNow"></button>
+    <button class="btn" id="p-quit" data-t="quit"></button>
+  </div></div>
+
+  <div class="ov" id="endbox" hidden><div class="panel">
+    <h2 id="end-title"></h2>
+    <div id="end-board"></div>
+    <p class="note" id="end-wait" data-t="waitNext"></p>
+    <div class="row"><button class="btn main" id="end-again" data-t="again"></button><button class="btn" id="end-lobby" data-t="toLobby"></button><button class="btn" id="end-quit" data-t="leave"></button></div>
+  </div></div>
+
+  <div class="ov" id="board" hidden></div>
+</div>
+<div id="toast" hidden></div>
+<div id="rotate"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="24" y="8" width="32" height="64" rx="7" fill="none" stroke="#fff" stroke-width="4"/><circle cx="40" cy="62" r="3" fill="#fff"/></svg><span data-t="rotate"></span></div>
+
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/host.js"></script>
+<script src="js/view.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
