@@ -172,6 +172,14 @@ table.grid{border-collapse:collapse;font-size:13px}
 .steps{padding-inline-start:20px;margin:10px 0}
 .steps li{margin-bottom:6px}
 .aires{background:var(--soft);border-radius:12px;padding:12px 14px;margin-top:10px}
+.box h3{font-family:var(--fh);font-weight:800;font-size:21px;margin:26px 0 6px}
+.ck2.col{flex-direction:column;gap:0}
+.ck2.sub2{margin:0 0 6px;padding-inline-start:28px;gap:0 14px}
+.nl li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding:9px 0}
+.nl b{font-family:var(--fn);font-size:20px;color:var(--acc);white-space:nowrap}
+.nl span{flex:1;overflow-wrap:anywhere}
+.nl small{color:var(--mute);white-space:nowrap}
+.clist .off{opacity:.5}
 /* réglages */
 .box{max-width:760px}
 .box section{border-top:2px solid var(--ink);padding-top:16px;margin-bottom:32px}
@@ -348,7 +356,6 @@ input[type=file]{font-size:15px;max-width:100%}
           <div class="ck2"><label><input type="checkbox" id="pr-on"><span data-i="prOn"></span></label></div>
           <div class="fg"><label><span data-i="prCity"></span><select id="pr-city"></select></label></div>
           <div class="pt" id="ptimes"></div>
-          <div class="ck2" id="prn-row" hidden><label><input type="checkbox" id="pr-notif"><span data-i="prNotif"></span></label></div>
           <p class="note" data-i="prNote"></p>
         </section>
         <section class="psec">
@@ -366,23 +373,9 @@ input[type=file]{font-size:15px;max-width:100%}
           <p class="note" data-i="rhythmNote"></p>
         </section>
         <section class="psec">
-          <h2 data-i="remH"></h2>
-          <p id="remP"></p>
-          <div class="row" id="nat-row" hidden><button class="btn acc" id="n-enable" data-i="nEnable"></button><button class="btn ghost" id="n-exact" data-i="nExact" hidden></button><button class="btn ghost" id="n-test" data-i="nTest"></button></div>
-          <p class="note" id="n-status"></p>
-          <div class="fg">
-            <label><span data-i="remBefore"></span><select id="s-remind" data-set="remind"><option value="0" data-i="r0"></option><option value="5" data-i="r5"></option><option value="10" data-i="r10"></option><option value="15" data-i="r15"></option></select></label>
-            <label class="web-only"><span data-i="until"></span><input type="date" id="s-until" data-set="until"></label>
-          </div>
-          <div class="ck2" id="kinds"></div>
-          <div class="web-only">
-            <div class="row"><button class="btn acc" id="ics" data-i="icsBtn"></button></div>
-            <p class="note" id="icsnote"></p>
-            <ol class="steps"><li data-h="step1"></li><li data-h="step2"></li><li data-h="step3"></li></ol>
-            <p class="note" data-i="tip"></p>
-            <div class="row" id="nrow" hidden><button class="btn ghost" id="notif" data-i="notifBtn"></button></div>
-            <p class="note" id="nnote"></p>
-          </div>
+          <h2 data-i="nH"></h2>
+          <p class="sub" data-i="nPlanSub"></p>
+          <button class="btn acc" data-act="go-notif" data-i="goNotif"></button>
         </section>
       </div>
     </div>
@@ -399,6 +392,54 @@ input[type=file]{font-size:15px;max-width:100%}
       <h2 data-i="modeH" style="font-size:22px;margin-top:22px"></h2>
       <div class="seg" id="modes" role="group"></div>
       <div class="preview"><svg aria-hidden="true"><use href="#logo"/></svg><div><b>Yajoura</b><br><span class="sub" id="cname"></span></div></div>
+    </section>
+    <section id="notifs">
+      <h2 data-i="nH"></h2>
+      <p id="remP"></p>
+      <div class="row" id="nat-row" hidden><button class="btn acc" id="n-enable" data-i="nEnable"></button><button class="btn ghost" id="n-exact" data-i="nExact" hidden></button><button class="btn ghost" id="n-test" data-i="nTest"></button><button class="btn ghost" id="n-off" data-i="nOff" hidden></button></div>
+      <p class="note" id="n-status"></p>
+      <h3 data-i="nTypes"></h3>
+      <div class="ck2 col">
+        <label><input type="checkbox" id="n-plan"><span data-i="nPlan"></span></label>
+        <div class="ck2 sub2" id="kinds"></div>
+        <label><input type="checkbox" id="n-tasks" data-nset="tasks"><span data-i="nTasks"></span></label>
+        <label><input type="checkbox" id="n-exams" data-nset="exams"><span data-i="nExams"></span></label>
+        <label><input type="checkbox" id="pr-notif"><span data-i="prNotif"></span></label>
+        <label><input type="checkbox" id="n-pomo" data-nset="pomo"><span data-i="nPomo"></span></label>
+      </div>
+      <div class="fg">
+        <label><span data-i="remBefore"></span><select id="s-remind" data-set="remind"><option value="0" data-i="r0"></option><option value="5" data-i="r5"></option><option value="10" data-i="r10"></option><option value="15" data-i="r15"></option></select></label>
+      </div>
+      <div class="ck2"><label><input type="checkbox" id="n-quiet" data-nset="quiet"><span data-i="nQuiet"></span></label></div>
+      <div class="fg" id="q-row">
+        <label><span data-i="nFrom"></span><input type="time" id="q-from"></label>
+        <label><span data-i="nTo"></span><input type="time" id="q-to"></label>
+      </div>
+      <h3 data-i="myH"></h3>
+      <p class="sub" data-i="mySub"></p>
+      <form id="f-rem">
+        <div class="fg">
+          <label style="grid-column:1/-1"><span data-i="fText"></span><input id="r-text" autocomplete="off" data-ip="myPh"></label>
+          <label><span data-i="fTimeOnly"></span><input type="time" id="r-time" value="08:00"></label>
+        </div>
+        <div class="dch" id="r-days" role="group"></div>
+        <button class="btn acc" data-i="myAdd"></button>
+      </form>
+      <ul class="clist" id="rlist"></ul>
+      <h3 data-i="nextH"></h3>
+      <ul class="nl" id="nlist"></ul>
+      <p class="note" id="nkeep" data-i="nKeep" hidden></p>
+      <div class="web-only">
+        <h3 data-i="icsH"></h3>
+        <p class="sub" data-i="remP"></p>
+        <div class="fg"><label><span data-i="until"></span><input type="date" id="s-until" data-set="until"></label></div>
+        <div class="row"><button class="btn acc" id="ics" data-i="icsBtn"></button></div>
+        <p class="note" id="icsnote"></p>
+        <ol class="steps"><li data-h="step1"></li><li data-h="step2"></li><li data-h="step3"></li></ol>
+        <p class="note" data-i="tip"></p>
+        <div class="row" id="nrow" hidden><button class="btn ghost" id="notif" data-i="notifBtn"></button></div>
+        <p class="note" id="nnote"></p>
+      </div>
     </section>
     <section class="web-only" id="apk">
       <h2 data-i="apkH"></h2>
@@ -467,7 +508,7 @@ input[type=file]{font-size:15px;max-width:100%}
 // ===================== Textes =====================
 const T={
 fr:{
-tJour:'Jour',tMois:'Mois',tPlan:'Planning',tSet:'Réglages',undoA:'Annuler la dernière action',prevD:'Jour précédent',nextD:'Jour suivant',today:'Aujourd\'hui',yesterday:'Hier',tomorrow:'Demain',
+nH:'Notifications',nPlanSub:'Choisis ce que tu reçois et écris tes propres rappels dans Réglages.',goNotif:'Gérer les notifications',nOff:'Désactiver',nOffState:'Notifications désactivées.',nTypes:'Ce que je veux recevoir',nPlan:'Les blocs du planning',nTasks:'Les tâches avec une heure',nExams:'Les examens (la veille à 20 h)',nPomo:'La fin des séances du minuteur',nQuiet:'Ne pas déranger',nFrom:'De',nTo:'À',myH:'Mes rappels',mySub:'Écris tes propres rappels : ils arrivent à l\'heure et les jours que tu choisis.',myPh:'ex. Prendre mes médicaments',myAdd:'Ajouter le rappel',myNone:'Aucun rappel personnel.',myAdded:'Rappel ajouté',myDel:'Rappel supprimé',myNeed:'Écris le texte et l\'heure',fTimeOnly:'Heure',nextH:'Prochaines notifications',nextNone:'Aucune notification prévue.',nKeep:'Les rappels sont programmés 14 jours à l\'avance. Ouvre l\'appli au moins une fois toutes les deux semaines.',nRenew:'Ouvre Yajoura pour garder tes rappels des deux prochaines semaines.',icsH:'Agenda du téléphone',onOff:'Activer ou couper',tJour:'Jour',tMois:'Mois',tPlan:'Planning',tSet:'Réglages',undoA:'Annuler la dernière action',prevD:'Jour précédent',nextD:'Jour suivant',today:'Aujourd\'hui',yesterday:'Hier',tomorrow:'Demain',
 pNone:'Rien de prévu ce jour-là. Ajoute une tâche.',pAll:'Tout est fait : {0} sur {1}. Bravo.',pSome:'{0} sur {1} faites. Encore {2}.',
 tasksH:'Tâches du jour',tasksSub:'Touche une tâche pour ajouter une heure, une note ou une catégorie. Fais glisser ⠿ pour changer l\'ordre.',newTask:'Nouvelle tâche…',add:'Ajouter',noTasks:'Aucune tâche pour ce jour.',carry:'Reporter les non faites à demain',
 habH:'Habitudes',habSub:'Touche une habitude pour choisir ses jours. Suivies dans la vue Mois.',newHab:'Nouvelle habitude…',noHab:'Aucune habitude. Ajoutes-en une (ex. lire, sport, prière à l\'heure).',seedNote:'Ce sont des exemples : modifie-les ou supprime-les.',
@@ -489,8 +530,8 @@ exIn:n=>n===0?'aujourd\'hui':n===1?'demain':`dans ${n} jours`,exCd:n=>n===0?'Auj
 prH:'Prières',prOn:'Ajouter les prières au planning',prCity:'Ville',prNotif:'Notification à chaque prière',prNote:'Calcul hors ligne (Fajr 19°, Icha 17°). Peut différer de 1 à 3 minutes des horaires officiels.',prBlock:'Prière · {0}',
 pr_fajr:'Fajr',pr_sunrise:'Chourouq',pr_dhuhr:'Dohr',pr_asr:'Asr',pr_maghrib:'Maghrib',pr_isha:'Icha',
 rhythmH:'Mon rythme',wakeL:'Réveil',bedL:'Coucher',sessionL:'Séance de travail (min)',brkL:'Pause (min)',goalWL:'Révision en semaine (h)',goalWeL:'Révision le week-end (h)',rhythmNote:'Pas de révision dans la dernière heure avant le coucher, pour mieux dormir.',
-remH:'Rappels sur le téléphone',remP:'Une page web fermée ne peut pas envoyer de notifications sans internet. Ici, mets ton planning dans l\'agenda du téléphone : il sonne au début de chaque bloc, hors ligne. Pour de vraies notifications, installe l\'appli Android (Réglages).',
-remPnat:'L\'appli t\'envoie une notification au début de chaque bloc du planning et à l\'heure de tes tâches, même fermée et sans internet.',
+remH:'Rappels sur le téléphone',remP:'Sur cette version, les notifications n\'arrivent que quand l\'appli est ouverte. Pour les recevoir appli fermée et sans internet, installe l\'appli Android (plus bas), ou mets ton planning dans l\'agenda du téléphone.',
+remPnat:'L\'appli t\'envoie tes notifications même fermée et sans internet. Choisis ci-dessous ce que tu veux recevoir.',
 remBefore:'Rappel',r0:'À l\'heure pile',r5:'5 min avant',r10:'10 min avant',r15:'15 min avant',until:'Jusqu\'au',icsBtn:'Télécharger pour l\'agenda (.ics)',
 step1:'<b>Samsung :</b> ouvre le fichier téléchargé et choisis Agenda Samsung.',step2:'<b>Google Agenda :</b> sur PC, calendar.google.com, Paramètres, Importer. Il arrive ensuite sur le téléphone.',step3:'<b>iPhone :</b> ouvre le fichier puis « Ajouter tout ».',tip:'Astuce : importe-le dans un agenda à part nommé « Planning ». Si ton emploi du temps change, supprime cet agenda et importe le nouveau fichier.',
 notifBtn:'Alertes quand l\'appli est ouverte',notifOn:'Activé : une alerte s\'affiche au début de chaque bloc tant que l\'appli est ouverte.',notifOff:'Refusé ici. Utilise l\'agenda pour les rappels.',notifNA:'Pas disponible ici. Utilise l\'agenda pour les rappels.',
@@ -511,7 +552,7 @@ undo:'Annuler',nothing:'Rien à annuler',undone:'Action annulée',tDel:'Tâche s
 eDate:'Date',eTask:'Tâche',eDone:'Faite',eYes:'oui',eNo:'non',
 seedH:['Se lever à 6h','Lire 20 minutes','Sport 30 min','Boire 2 L d\'eau'],seedT:['Réviser le chapitre 3','Appeler la banque','Faire les courses']},
 ar:{
-tJour:'اليوم',tMois:'الشهر',tPlan:'البرنامج',tSet:'الإعدادات',undoA:'التراجع عن آخر عملية',prevD:'اليوم السابق',nextD:'اليوم التالي',today:'اليوم',yesterday:'أمس',tomorrow:'غدا',
+nH:'الإشعارات',nPlanSub:'اختر ما يصلك واكتب تذكيراتك الخاصة في الإعدادات.',goNotif:'إدارة الإشعارات',nOff:'إيقاف',nOffState:'الإشعارات متوقفة.',nTypes:'ما أريد أن يصلني',nPlan:'فترات البرنامج',nTasks:'المهام المحددة بساعة',nExams:'الامتحانات (عشية الامتحان على 20:00)',nPomo:'نهاية حصص المؤقت',nQuiet:'عدم الإزعاج',nFrom:'من',nTo:'إلى',myH:'تذكيراتي',mySub:'اكتب تذكيراتك الخاصة: تصلك في الساعة والأيام التي تختارها.',myPh:'مثلا: تناول الدواء',myAdd:'إضافة التذكير',myNone:'لا توجد تذكيرات شخصية.',myAdded:'تمت إضافة التذكير',myDel:'تم حذف التذكير',myNeed:'اكتب النص والساعة',fTimeOnly:'الساعة',nextH:'الإشعارات القادمة',nextNone:'لا توجد إشعارات مبرمجة.',nKeep:'التذكيرات مبرمجة 14 يوما مسبقا. افتح التطبيق مرة كل أسبوعين على الأقل.',nRenew:'افتح Yajoura للحفاظ على تذكيرات الأسبوعين القادمين.',icsH:'مفكرة الهاتف',onOff:'تفعيل أو إيقاف',tJour:'اليوم',tMois:'الشهر',tPlan:'البرنامج',tSet:'الإعدادات',undoA:'التراجع عن آخر عملية',prevD:'اليوم السابق',nextD:'اليوم التالي',today:'اليوم',yesterday:'أمس',tomorrow:'غدا',
 pNone:'لا شيء مبرمج لهذا اليوم. أضف مهمة.',pAll:'أنجزت كل شيء: {0} من {1}. أحسنت.',pSome:'أنجزت {0} من {1}. بقي {2}.',
 tasksH:'مهام اليوم',tasksSub:'المس مهمة لإضافة ساعة أو ملاحظة أو فئة. اسحب ⠿ لتغيير الترتيب.',newTask:'مهمة جديدة…',add:'إضافة',noTasks:'لا توجد مهام لهذا اليوم.',carry:'تأجيل غير المنجز إلى الغد',
 habH:'العادات',habSub:'المس عادة لاختيار أيامها. تتابعها في صفحة الشهر.',newHab:'عادة جديدة…',noHab:'لا توجد عادات. أضف واحدة (مثلا: القراءة، الرياضة، الصلاة في وقتها).',seedNote:'هذه أمثلة: عدّلها أو احذفها.',
@@ -533,8 +574,8 @@ exIn:n=>n===0?'اليوم':n===1?'غدا':`بعد ${n} ${n>2&&n<11?'أيام':'�
 prH:'الصلاة',prOn:'إضافة الصلوات إلى البرنامج',prCity:'المدينة',prNotif:'إشعار عند كل صلاة',prNote:'حساب بدون إنترنت (الفجر 19°، العشاء 17°). قد يختلف بدقيقة إلى 3 دقائق عن التوقيت الرسمي.',prBlock:'صلاة {0}',
 pr_fajr:'الفجر',pr_sunrise:'الشروق',pr_dhuhr:'الظهر',pr_asr:'العصر',pr_maghrib:'المغرب',pr_isha:'العشاء',
 rhythmH:'إيقاعي',wakeL:'الاستيقاظ',bedL:'النوم',sessionL:'حصة العمل (دقيقة)',brkL:'الاستراحة (دقيقة)',goalWL:'المراجعة أيام الأسبوع (ساعة)',goalWeL:'المراجعة في العطلة الأسبوعية (ساعة)',rhythmNote:'لا مراجعة في الساعة الأخيرة قبل النوم، لنوم أفضل.',
-remH:'تذكيرات على الهاتف',remP:'صفحة ويب مغلقة لا يمكنها إرسال إشعارات بدون إنترنت. هنا، أضف برنامجك إلى مفكرة الهاتف: ترن عند بداية كل فترة بدون إنترنت. للحصول على إشعارات حقيقية، ثبّت تطبيق أندرويد (الإعدادات).',
-remPnat:'يرسل لك التطبيق إشعارا عند بداية كل فترة من البرنامج وفي وقت مهامك، حتى وهو مغلق وبدون إنترنت.',
+remH:'تذكيرات على الهاتف',remP:'في هذه النسخة، لا تصل الإشعارات إلا والتطبيق مفتوح. لتصلك والتطبيق مغلق وبدون إنترنت، ثبّت تطبيق أندرويد (أسفله)، أو أضف برنامجك إلى مفكرة الهاتف.',
+remPnat:'يرسل لك التطبيق إشعاراتك حتى وهو مغلق وبدون إنترنت. اختر أسفله ما تريد أن يصلك.',
 remBefore:'التذكير',r0:'في الوقت نفسه',r5:'قبل 5 دقائق',r10:'قبل 10 دقائق',r15:'قبل 15 دقيقة',until:'حتى تاريخ',icsBtn:'تنزيل للمفكرة (.ics)',
 step1:'<b>سامسونغ:</b> افتح الملف الذي تم تنزيله واختر مفكرة سامسونغ.',step2:'<b>مفكرة غوغل:</b> من الحاسوب، calendar.google.com، الإعدادات، استيراد. ستظهر بعدها في الهاتف.',step3:'<b>آيفون:</b> افتح الملف ثم «إضافة الكل».',tip:'نصيحة: استورده في مفكرة منفصلة باسم «البرنامج». إذا تغير استعمال الزمن، احذف هذه المفكرة واستورد الملف الجديد.',
 notifBtn:'تنبيهات عندما يكون التطبيق مفتوحا',notifOn:'تم التفعيل: يظهر تنبيه عند بداية كل فترة ما دام التطبيق مفتوحا.',notifOff:'مرفوض هنا. استعمل المفكرة للتذكيرات.',notifNA:'غير متاح هنا. استعمل المفكرة للتذكيرات.',
@@ -555,7 +596,7 @@ undo:'تراجع',nothing:'لا شيء للتراجع عنه',undone:'تم ال�
 eDate:'التاريخ',eTask:'المهمة',eDone:'منجزة',eYes:'نعم',eNo:'لا',
 seedH:['الاستيقاظ على 6','القراءة 20 دقيقة','الرياضة 30 دقيقة','شرب 2 لتر من الماء'],seedT:['مراجعة الفصل 3','الاتصال بالبنك','التسوق']},
 en:{
-tJour:'Today',tMois:'Month',tPlan:'Planner',tSet:'Settings',undoA:'Undo last action',prevD:'Previous day',nextD:'Next day',today:'Today',yesterday:'Yesterday',tomorrow:'Tomorrow',
+nH:'Notifications',nPlanSub:'Choose what you receive and write your own reminders in Settings.',goNotif:'Manage notifications',nOff:'Turn off',nOffState:'Notifications are off.',nTypes:'What I want to receive',nPlan:'Plan blocks',nTasks:'Tasks with a time',nExams:'Exams (the evening before, 8 pm)',nPomo:'End of timer sessions',nQuiet:'Do not disturb',nFrom:'From',nTo:'To',myH:'My reminders',mySub:'Write your own reminders: they arrive at the time and on the days you choose.',myPh:'e.g. Take my medicine',myAdd:'Add reminder',myNone:'No personal reminders.',myAdded:'Reminder added',myDel:'Reminder deleted',myNeed:'Enter the text and the time',fTimeOnly:'Time',nextH:'Upcoming notifications',nextNone:'No notifications planned.',nKeep:'Reminders are scheduled 14 days ahead. Open the app at least once every two weeks.',nRenew:'Open Yajoura to keep your reminders for the next two weeks.',icsH:'Phone calendar',onOff:'Turn on or off',tJour:'Today',tMois:'Month',tPlan:'Planner',tSet:'Settings',undoA:'Undo last action',prevD:'Previous day',nextD:'Next day',today:'Today',yesterday:'Yesterday',tomorrow:'Tomorrow',
 pNone:'Nothing planned for this day. Add a task.',pAll:'All done: {0} of {1}. Well done.',pSome:'{0} of {1} done. {2} to go.',
 tasksH:'Today\'s tasks',tasksSub:'Tap a task to add a time, a note or a category. Drag ⠿ to reorder.',newTask:'New task…',add:'Add',noTasks:'No tasks for this day.',carry:'Move unfinished to tomorrow',
 habH:'Habits',habSub:'Tap a habit to choose its days. Tracked in the Month view.',newHab:'New habit…',noHab:'No habits yet. Add one (e.g. reading, exercise, praying on time).',seedNote:'These are examples: edit or delete them.',
@@ -577,8 +618,8 @@ exIn:n=>n===0?'today':n===1?'tomorrow':`in ${n} days`,exCd:n=>n===0?'Today':'D-'
 prH:'Prayers',prOn:'Add prayers to the plan',prCity:'City',prNotif:'Notify at each prayer',prNote:'Calculated offline (Fajr 19°, Isha 17°). May differ by 1–3 minutes from official times.',prBlock:'Prayer · {0}',
 pr_fajr:'Fajr',pr_sunrise:'Sunrise',pr_dhuhr:'Dhuhr',pr_asr:'Asr',pr_maghrib:'Maghrib',pr_isha:'Isha',
 rhythmH:'My rhythm',wakeL:'Wake up',bedL:'Bedtime',sessionL:'Work session (min)',brkL:'Break (min)',goalWL:'Study on weekdays (h)',goalWeL:'Study at weekends (h)',rhythmNote:'No study in the last hour before bed, for better sleep.',
-remH:'Phone reminders',remP:'A closed web page can\'t send notifications without internet. Here, put your plan in your phone\'s calendar: it rings at the start of each block, offline. For real notifications, install the Android app (Settings).',
-remPnat:'The app notifies you at the start of each plan block and at your task times, even when closed and offline.',
+remH:'Phone reminders',remP:'In this version, notifications only arrive while the app is open. To get them with the app closed and offline, install the Android app (below), or put your plan in your phone\'s calendar.',
+remPnat:'The app sends your notifications even when closed and offline. Choose below what you want to receive.',
 remBefore:'Remind me',r0:'On time',r5:'5 min before',r10:'10 min before',r15:'15 min before',until:'Until',icsBtn:'Download for calendar (.ics)',
 step1:'<b>Samsung:</b> open the downloaded file and choose Samsung Calendar.',step2:'<b>Google Calendar:</b> on a computer, calendar.google.com, Settings, Import. It then shows up on your phone.',step3:'<b>iPhone:</b> open the file, then “Add all”.',tip:'Tip: import it into a separate calendar called “Planner”. If your timetable changes, delete that calendar and import the new file.',
 notifBtn:'Alerts while the app is open',notifOn:'On: an alert shows at the start of each block while the app is open.',notifOff:'Refused here. Use the calendar for reminders.',notifNA:'Not available here. Use the calendar for reminders.',
@@ -633,7 +674,9 @@ const ICON={
   play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'
 };
 const CAP=window.Capacitor,NATIVE=!!CAP?.isNativePlatform?.();
-const LN=NATIVE?CAP.Plugins?.LocalNotifications:null;
+// Le pont natif de Capacitor ne remplit pas Capacitor.Plugins sans @capacitor/core : on appelle nativePromise directement.
+const plug=n=>CAP?.Plugins?.[n]||(CAP?.nativePromise?new Proxy({},{get:(_,m)=>m==='then'?undefined:(o)=>CAP.nativePromise(n,m,o||{})}):null);
+const LN=NATIVE?plug('LocalNotifications'):null;
 
 let S,cur,view='jour',ym,undoStack=[],pending=null,tmr;
 const today=()=>key(new Date());
@@ -654,7 +697,7 @@ function applyUI(){
   for(const e of document.querySelectorAll('[data-ia]'))e.setAttribute('aria-label',t(e.dataset.ia));
   for(const e of document.querySelectorAll('.web-only'))e.hidden=NATIVE;
   $('remP').textContent=NATIVE?t('remPnat'):t('remP');
-  $('nat-row').hidden=!NATIVE;$('prn-row').hidden=!NATIVE;
+  $('nat-row').hidden=!NATIVE;$('nkeep').hidden=!NATIVE;
   $('ed-cat').innerHTML=CATS.map(c=>`<option value="${c}">${esc(t('cat_'+c))}</option>`).join('');
   $('pr-city').innerHTML=CITIES.map(c=>`<option value="${c[0]}">${esc(UI.lang==='ar'?c[2]:c[1])}</option>`).join('');
   $('share').hidden=!(NATIVE||navigator.canShare?.({files:[new File(['{}'],'a.json',{type:'application/json'})]}));
@@ -665,6 +708,7 @@ function renderSettings(){
   $('colors').innerHTML=COLORS.map(([k,c])=>`<button data-act="color" data-v="${k}" style="background:${c}" aria-pressed="${UI.color===k}" aria-label="${esc(t('c_'+k))}" title="${esc(t('c_'+k))}">${ICON.check}</button>`).join('');
   $('modes').innerHTML=['auto','light','dark'].map(k=>`<button data-act="mode" data-v="${k}" aria-pressed="${UI.mode===k}">${t(k)}</button>`).join('');
   $('cname').textContent=t('c_'+UI.color);
+  renderNotifs();
   $('lastbk').textContent=S.lastBackup?t('lastBk',parse(S.lastBackup).toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})):t('neverBk');
 }
 
@@ -862,7 +906,7 @@ const PR=['fajr','dhuhr','asr','maghrib','isha'];
 function cityOf(){const p=P().set.prayer;return CITIES.find(c=>c[0]===p.city)||CITIES[0]}
 function renderPrayers(){
   const p=P().set.prayer,c=cityOf(),pt=prayerTimes(today(),c[3],c[4]),nm=nowMin();
-  $('pr-on').checked=!!p.on;$('pr-city').value=c[0];$('pr-notif').checked=!!p.notif;
+  $('pr-on').checked=!!p.on;$('pr-city').value=c[0];
   const ks=['fajr','sunrise','dhuhr','asr','maghrib','isha'],nx=ks.find(k=>k!=='sunrise'&&pt[k]>nm);
   $('ptimes').innerHTML=ks.map(k=>`<div class="${k===nx?'nx':''}"><b>${fmt(pt[k])}</b>${esc(t('pr_'+k))}</div>`).join('');
 }
@@ -872,7 +916,7 @@ const DEF={wake:'07:00',bed:'23:00',lunch:'13:00',dinner:'20:00',session:50,brk:
 const ORDER=[1,2,3,4,5,6,0];
 const KINDS=[['cours','kCours'],['etude','kEtude'],['pause','kPause'],['repas','kRepas'],['routine','kRoutine']];
 function P(){S.plan=S.plan||{};S.plan.set={...DEF,...(S.plan.set||{})};S.plan.set.prayer={...DEF.prayer,...(S.plan.set.prayer||{})};S.plan.courses=Array.isArray(S.plan.courses)?S.plan.courses:[];return S.plan}
-function fix(){P();S.exams=Array.isArray(S.exams)?S.exams:[];S.focus=S.focus||{};if(!S.created)S.created=today()}
+function fix(){P();S.exams=Array.isArray(S.exams)?S.exams:[];S.focus=S.focus||{};if(!S.created)S.created=today();S.notif={tasks:true,exams:true,pomo:true,quiet:false,qFrom:'22:30',qTo:'07:00',...(S.notif||{})};S.reminders=Array.isArray(S.reminders)?S.reminders:[]}
 let pwd=new Date().getDay(),newDays=[1],aiItems=[];
 const title=b=>b.k==='cours'?b.t:b.k==='etude'?t('bStudy')+(b.sub?' · '+b.sub:''):b.k==='priere'?t('prBlock',t(b.l)):t(b.l);
 const upcomingExams=()=>(S.exams||[]).filter(e=>e.date>=today()).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
@@ -958,10 +1002,7 @@ function renderPlan(){
   $('elist').innerHTML=ue.length?ue.map(e=>{const n=diffDays(tdk,e.date);return `<li><span class="cd">${esc(t('exCd')(n))}</span><div class="tx">${esc(e.subject)}<small>${esc(parse(e.date).toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'long'}))}${e.time?' · '+esc(e.time):''}</small></div><button class="mini" data-act="edel" data-id="${e.id}" aria-label="${esc(t('del')+' '+e.subject)}">${ICON.del}</button></li>`}).join(''):`<p class="empty">${t('exNone')}</p>`;
   if(!$('e-date').value)$('e-date').value=addDays(tdk,14);
   renderPrayers();
-  for(const k of['wake','bed','lunch','dinner','session','brk','goalW','goalWe','remind'])if(document.activeElement!==$('s-'+k))$('s-'+k).value=st[k];
-  $('s-until').value=st.until||addDays(tdk,90);
-  $('kinds').innerHTML=KINDS.map(([k,l])=>`<label><input type="checkbox" id="k-${k}" data-kind="${k}" ${st.kinds.includes(k)?'checked':''}>${t(l)}</label>`).join('');
-  nativeStatus();
+  for(const k of['wake','bed','lunch','dinner','session','brk','goalW','goalWe'])if(document.activeElement!==$('s-'+k))$('s-'+k).value=st[k];
 }
 
 function render(){
@@ -988,6 +1029,10 @@ document.addEventListener('click',e=>{
   else if(a==='edel')commit(()=>{S.exams=S.exams.filter(x=>x.id!==id)},t('exDel'));
   else if(a==='ai-rep'||a==='ai-add'){const it=aiItems.map(c=>({id:uid(),...c}));commit(()=>{P().courses=a==='ai-rep'?it:[...P().courses,...it]},t('cAddedN',it.length));$('ai-res').innerHTML='';$('ai-msg').textContent=''}
   else if(a==='lang'||a==='color'||a==='mode'){UI[a]=b.dataset.v;saveUI();applyUI();render();syncNotifs()}
+  else if(a==='go-notif'){view='save';render();setTimeout(()=>$('notifs').scrollIntoView({block:'start'}),50)}
+  else if(a==='rd'){const d=+b.dataset.d,i=rDays.indexOf(d);i<0?rDays.push(d):rDays.splice(i,1);b.setAttribute('aria-pressed',i<0)}
+  else if(a==='rtog')commit(()=>{const r=S.reminders.find(x=>x.id===id);if(r)r.on=!r.on});
+  else if(a==='rdel')commit(()=>{S.reminders=S.reminders.filter(x=>x.id!==id)},t('myDel'));
   else if(a==='pomo-blk'){const nb=nowBlock(gen(new Date().getDay()).blocks);pomoStart(nb&&nb.b.k==='etude'?title(nb.b):'',nb&&nb.b.k==='etude'?nb.b.e-nowMin():0)}
 });
 document.addEventListener('keydown',e=>{
@@ -1005,6 +1050,9 @@ document.addEventListener('change',e=>{
 $('pr-on').onchange=e=>commit(()=>{P().set.prayer.on=e.target.checked});
 $('pr-city').onchange=e=>commit(()=>{P().set.prayer.city=e.target.value});
 $('pr-notif').onchange=e=>commit(()=>{P().set.prayer.notif=e.target.checked});
+$('n-plan').onchange=e=>commit(()=>{P().set.notifPlan=e.target.checked});
+for(const k of['q-from','q-to'])$(k).onchange=e=>{if(e.target.value)commit(()=>{S.notif[k==='q-from'?'qFrom':'qTo']=e.target.value})};
+document.addEventListener('change',e=>{const k=e.target.dataset.nset;if(k)commit(()=>{S.notif[k]=e.target.checked})});
 
 $('f-task').addEventListener('submit',e=>{e.preventDefault();const v=$('in-task').value.trim();if(!v)return;$('in-task').value='';commit(()=>{tasksOf(cur).push({id:uid(),text:v,done:false});delete S.seed});$('in-task').focus()});
 $('f-hab').addEventListener('submit',e=>{e.preventDefault();const v=$('in-hab').value.trim();if(!v)return;$('in-hab').value='';commit(()=>{S.habits.push({id:uid(),name:v,goal:31,from:cur});delete S.seed});$('in-hab').focus()});
@@ -1101,9 +1149,51 @@ async function pomoNotify(){
   if(!LN)return;
   try{
     await LN.cancel({notifications:[{id:99001}]});
-    if(PO&&PO.left==null&&PO.end>Date.now())await LN.schedule({notifications:[{id:99001,channelId:'yajoura',title:'Yajoura',body:PO.phase==='work'?t('pWorkEnd',PO.brk):t('pBreakEnd'),smallIcon:'ic_stat_yajoura',schedule:{at:new Date(PO.end),allowWhileIdle:true}}]});
+    if(PO&&PO.left==null&&PO.end>Date.now()&&S.notif.pomo&&P().set.notifOn)await LN.schedule({notifications:[{id:99001,channelId:'yajoura',title:'Yajoura',body:PO.phase==='work'?t('pWorkEnd',PO.brk):t('pBreakEnd'),smallIcon:'ic_stat_yajoura',schedule:{at:new Date(PO.end),allowWhileIdle:true}}]});
   }catch(e){}
 }
+// Toutes les notifications des prochains jours, selon les choix de la personne
+function inQuiet(m){const N=S.notif;if(!N.quiet)return false;const a=toM(N.qFrom),b=toM(N.qTo);return a<=b?m>=a&&m<b:m>=a||m<b}
+function upcoming(days,now=Date.now()){
+  const st=P().set,N=S.notif,rm=+st.remind||0,out=[];
+  const push=(d,min,body,type)=>{const at=parse(d);at.setMinutes(min);if(at.getTime()>now&&!inQuiet(at.getHours()*60+at.getMinutes()))out.push({at,body,type})};
+  const c=cityOf();
+  for(let k=0;k<days;k++){
+    const d=addDays(today(),k),wd=wdOf(d);
+    if(st.notifPlan!==false)gen(wd,d).blocks.forEach(b=>{const kd=b.k==='libre'?'pause':b.k;if(b.k!=='sommeil'&&b.k!=='priere'&&st.kinds.includes(kd))push(d,b.s-rm,`${fmt(b.s)} · ${title(b)}`,'plan')});
+    if(N.tasks)for(const o of S.tasks[d]||[])if(!o.done&&o.time)push(d,toM(o.time),`${o.time} · ${o.text}`,'task');
+    for(const r of S.reminders)if(r.on&&(!r.days||!r.days.length||r.days.includes(wd)))push(d,toM(r.time),r.text,'mine');
+    if(st.prayer.on&&st.prayer.notif){const pt=prayerTimes(d,c[3],c[4]);for(const p of PR)push(d,pt[p],`${t('pr_'+p)} · ${fmt(pt[p])}`,'prayer')}
+    if(N.exams)for(const e of S.exams)if(e.date===addDays(d,1))push(d,1200,`${t('exam')} · ${e.subject} · ${t('exIn')(1)}${e.time?' '+e.time:''}`,'exam');
+  }
+  return out.sort((a,b)=>a.at-b.at);
+}
+let rDays=[0,1,2,3,4,5,6];
+function renderNotifs(){
+  const st=P().set,N=S.notif;
+  $('n-plan').checked=st.notifPlan!==false;
+  $('kinds').innerHTML=KINDS.map(([k,l])=>`<label><input type="checkbox" id="k-${k}" data-kind="${k}" ${st.kinds.includes(k)?'checked':''}>${t(l)}</label>`).join('');
+  $('kinds').hidden=st.notifPlan===false;
+  for(const k of['tasks','exams','pomo','quiet'])$('n-'+k).checked=!!N[k];
+  $('pr-notif').checked=!!st.prayer.notif;
+  $('q-row').hidden=!N.quiet;$('q-from').value=N.qFrom;$('q-to').value=N.qTo;
+  $('s-remind').value=st.remind;
+  $('s-until').value=st.until||addDays(today(),90);
+  $('r-days').innerHTML=ORDER.map(d=>`<button type="button" data-act="rd" data-d="${d}" aria-pressed="${rDays.includes(d)}">${esc(dayName(d,'short'))}</button>`).join('');
+  const sep=UI.lang==='ar'?'، ':', ';
+  $('rlist').innerHTML=S.reminders.length?S.reminders.map(r=>`<li class="${r.on?'':'off'}"><button class="ck" data-act="rtog" data-id="${r.id}" aria-pressed="${r.on}" aria-label="${t('onOff')}"><span>${ICON.check}</span></button><div class="tx">${esc(r.text)}<small>${esc(r.time)} · ${!r.days||r.days.length===7?t('everyDay'):[...r.days].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b)).map(d=>esc(dayName(d,'short'))).join(sep)}</small></div><button class="mini" data-act="rdel" data-id="${r.id}" aria-label="${t('del')}">${ICON.del}</button></li>`).join(''):`<p class="empty">${t('myNone')}</p>`;
+  const nx=NATIVE&&!st.notifOn?[]:upcoming(2).slice(0,12),td=today();
+  $('nlist').innerHTML=nx.length?nx.map(n=>{const dk=key(n.at);return `<li><b>${fmt(n.at.getHours()*60+n.at.getMinutes())}</b><span>${esc(n.body)}</span><small>${dk===td?t('today'):t('tomorrow')}</small></li>`}).join(''):`<p class="empty">${NATIVE&&!st.notifOn?t('nOffState'):t('nextNone')}</p>`;
+  nativeStatus();
+}
+$('f-rem').addEventListener('submit',e=>{
+  e.preventDefault();
+  const tx=$('r-text').value.trim(),tm=$('r-time').value;
+  if(!tx||!tm){toast(t('myNeed'));return}
+  if(!rDays.length){toast(t('pickDay'));return}
+  commit(()=>S.reminders.push({id:uid(),text:tx,time:tm,days:rDays.length===7?undefined:[...rDays],on:true}),t('myAdded'));
+  $('r-text').value='';
+});
 let syncT=null,lastSync=0;
 function syncNotifs(){if(!LN)return;clearTimeout(syncT);syncT=setTimeout(doSync,1200)}
 async function doSync(){
@@ -1113,44 +1203,19 @@ async function doSync(){
     const old=(pend.notifications||[]).filter(n=>n.id!==99001).map(n=>({id:n.id}));
     if(old.length)await LN.cancel({notifications:old});
     if(!st.notifOn){lastSync=0;nativeStatus();return}
-    const list=[],rm=+st.remind||0,now=Date.now();
     const base={channelId:'yajoura',title:'Yajoura',smallIcon:'ic_stat_yajoura'};
-    // blocs du planning, chaque semaine
-    for(const wd of ORDER){
-      gen(wd).blocks.forEach((b,i)=>{
-        const k=b.k==='libre'?'pause':b.k;
-        if(b.k==='sommeil'||b.k==='priere'||!st.kinds.includes(k))return;
-        let m=b.s-rm,w=wd;
-        if(m<0){m+=1440;w=(wd+6)%7}else if(m>=1440){m-=1440;w=(wd+1)%7}
-        list.push({...base,id:1000+wd*100+i,body:`${fmt(b.s)} · ${title(b)}`,schedule:{on:{weekday:w+1,hour:Math.floor(m/60),minute:m%60},allowWhileIdle:true}});
-      });
-    }
-    // tâches avec une heure
-    let n=0;
-    for(const d of Object.keys(S.tasks).filter(d=>d>=today()).sort()){
-      for(const o of S.tasks[d]){
-        if(o.done||!o.time||n>=80)continue;
-        const at=parse(d);at.setMinutes(toM(o.time));
-        if(at.getTime()>now)list.push({...base,id:5000+n++,body:`${o.time} · ${o.text}`,schedule:{at,allowWhileIdle:true}});
-      }
-    }
-    // examens : la veille à 20 h
-    S.exams.forEach((e,i)=>{const at=parse(addDays(e.date,-1));at.setHours(20);if(at.getTime()>now&&i<40)list.push({...base,id:7000+i,body:`${t('exam')} · ${e.subject} · ${t('exIn')(1)}${e.time?' '+e.time:''}`,schedule:{at,allowWhileIdle:true}})});
-    // prières des 7 prochains jours
-    if(st.prayer.notif){
-      const c=cityOf();let j=0;
-      for(let k=0;k<7;k++){const d=addDays(today(),k),pt=prayerTimes(d,c[3],c[4]);for(const p of PR){const at=parse(d);at.setMinutes(pt[p]);if(at.getTime()>now)list.push({...base,id:8000+j,body:`${t('pr_'+p)} · ${fmt(pt[p])}`,schedule:{at,allowWhileIdle:true}});j++}}
-    }
+    const list=upcoming(14).slice(0,400).map((n,i)=>({...base,id:1+i,body:n.body,schedule:{at:n.at,allowWhileIdle:true}}));
+    if(list.length){const at=parse(addDays(today(),12));at.setHours(20);list.push({...base,id:9000,body:t('nRenew'),schedule:{at,allowWhileIdle:true}})}
     if(list.length)await LN.schedule({notifications:list});
     lastSync=list.length;nativeStatus();
-  }catch(e){console.warn(e)}
+  }catch(e){console.warn(e);$('n-status').textContent=String(e?.message||e)}
 }
 async function nativeStatus(){
   if(!LN)return;
   try{
     const p=await LN.checkPermissions();
     const st=P().set;
-    $('n-enable').hidden=st.notifOn&&p.display==='granted';
+    $('n-enable').hidden=st.notifOn&&p.display==='granted';$('n-off').hidden=!st.notifOn;
     $('n-status').textContent=p.display==='denied'?t('nDenied'):st.notifOn&&p.display==='granted'?t('nOn',lastSync):'';
     const ex=await LN.checkExactNotificationSetting?.().catch(()=>null);
     $('n-exact').hidden=!(st.notifOn&&ex&&ex.exact_alarm&&ex.exact_alarm!=='granted');
@@ -1161,13 +1226,14 @@ if(LN){
   $('n-enable').onclick=async()=>{
     try{const r=await LN.requestPermissions();if(r.display==='granted'){commit(()=>{P().set.notifOn=true});const ex=await LN.checkExactNotificationSetting?.().catch(()=>null);if(ex&&ex.exact_alarm!=='granted')await LN.changeExactNotificationSetting?.()}nativeStatus()}catch(e){}
   };
+  $('n-off').onclick=()=>commit(()=>{P().set.notifOn=false});
   $('n-exact').onclick=()=>LN.changeExactNotificationSetting?.().then(nativeStatus).catch(()=>{});
   $('n-test').onclick=async()=>{try{await LN.requestPermissions();await LN.schedule({notifications:[{id:99002,channelId:'yajoura',title:'Yajoura',body:t('nTestBody'),smallIcon:'ic_stat_yajoura',schedule:{at:new Date(Date.now()+3000),allowWhileIdle:true}}]})}catch(e){}};
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncNotifs();render()}});
 }
 
 // alertes dans la page (web) : début de bloc et tâches à l'heure
-let lastBlk=null,lastTaskMin=null;
+let lastTaskMin=null;
 if(!NATIVE&&'Notification' in window)$('nrow').hidden=false;
 $('notif').onclick=async()=>{
   try{const r=await Notification.requestPermission();$('nnote').textContent=r==='granted'?t('notifOn'):t('notifOff')}
@@ -1175,20 +1241,20 @@ $('notif').onclick=async()=>{
 };
 function tick(){
   if(!S)return;
-  const nb=nowBlock(gen(new Date().getDay()).blocks),id=nb?nb.b.s+'|'+nb.b.k:null;
-  if(lastBlk!==null&&id&&id!==lastBlk&&!NATIVE)sysNotify(t('alert',title(nb.b),fmt(nb.b.e)));
-  lastBlk=id;
-  const hm=fmt(nowMin());
-  if(hm!==lastTaskMin){lastTaskMin=hm;if(!NATIVE)for(const o of tasksOf(today()))if(!o.done&&o.time===hm)sysNotify(t('taskNow',o.text))}
+  const hm=nowMin();
+  if(hm!==lastTaskMin){
+    if(lastTaskMin!==null&&!NATIVE){const td=today();for(const n of upcoming(1,Date.now()-90000))if(key(n.at)===td&&n.at.getHours()*60+n.at.getMinutes()===hm)sysNotify(n.body)}
+    lastTaskMin=hm;
+  }
   if(view==='plan'&&document.activeElement?.tagName!=='INPUT'&&document.activeElement?.tagName!=='SELECT')renderPlan();
 }
-setInterval(tick,20000);
+setInterval(tick,15000);
 
 // ===================== Fichiers et sauvegarde =====================
 let dlNs=null;
 window.claude?.use?.('downloads').then(x=>dlNs=x).catch(()=>{});
 async function nativeShare(name,data){
-  const{Filesystem,Share}=CAP.Plugins;
+  const Filesystem=plug('Filesystem'),Share=plug('Share');
   const r=await Filesystem.writeFile({path:name,data,directory:'CACHE',encoding:'utf8'});
   await Share.share({title:name,files:[r.uri]});
 }
@@ -1221,6 +1287,9 @@ function icsText(){
         'BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+tx(title(b))),`TRIGGER:${rm?'-PT'+rm+'M':'PT0M'}`,'END:VALARM','END:VEVENT');
     });
   }
+  const BYD=['SU','MO','TU','WE','TH','FR','SA'];
+  S.reminders.filter(r=>r.on).forEach((r,i)=>{const days=r.days&&r.days.length?r.days:[0,1,2,3,4,5,6];const d0=addDays(t0,(Math.min(...days.map(w=>(w-td+7)%7))));const m=toM(r.time);c++;
+    L.push('BEGIN:VEVENT',`UID:mine-${i}-${stamp}@yajoura`,`DTSTAMP:${stamp}`,`DTSTART:${dt(d0,m)}`,`DTEND:${dt(d0,m+10)}`,`RRULE:FREQ=WEEKLY;BYDAY=${days.map(w=>BYD[w]).join(',')};UNTIL=${U}`,fold('SUMMARY:'+tx(r.text)),'BEGIN:VALARM','ACTION:DISPLAY',fold('DESCRIPTION:'+tx(r.text)),'TRIGGER:PT0M','END:VALARM','END:VEVENT')});
   L.push('END:VCALENDAR');
   return {text:L.join('\r\n')+'\r\n',count:c};
 }
@@ -1288,6 +1357,7 @@ function start(d){
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
   cur=today();ym=cur.slice(0,7);applyUI();render();
   syncNotifs();
+  if(LN&&!S.notifAsked){S.notifAsked=true;save();LN.requestPermissions().then(r=>{if(r.display==='granted')commit(()=>{P().set.notifOn=true})}).catch(()=>{})}
   window.claude?.hot?.snapshot?.(()=>({S}));
 }
 const hot=window.claude?.hot;
