@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar-MA" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نوبة الحلاق</title>
+<meta name="claude:search" content="A trial barbershop queue app in Moroccan Arabic, also called nouba or a waiting-list and ticket app. The barber runs the chairs and the waiting list on one side, the customer registers and follows their turn on the other. When two people remain ahead, a button opens WhatsApp with a ready message. Blue, white and red barber-pole look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#14203c,#eef2fb);--soft:light-dark(#50607f,#aab7d3);--line:light-dark(#ccd5e8,#34415f);--panel:light-dark(#eaf0fc,#1a2540);--blue:light-dark(#173f9c,#1c49ad);--link:light-dark(#173f9c,#a9c3ff);--red:light-dark(#c71f30,#d63344);--wa:#14703c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Lalezar,Cairo,Tahoma,sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:36px}h2{font-size:26px}p{margin:0}
+header{background:var(--blue);color:#fff;padding:18px 16px 0}
+.pole{height:14px;background:repeating-linear-gradient(115deg,#c71f30 0 22px,#fff 22px 44px,#173f9c 44px 66px,#fff 66px 88px)}
+.wrap{max-width:1160px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+nav{display:flex;gap:6px;margin-top:14px}
+nav button{flex:1;background:transparent;color:#fff;border-radius:12px 12px 0 0}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button,.btn{font:700 16px/1.3 Cairo,Tahoma,sans-serif;min-height:46px;padding:8px 16px;border:0;border-radius:12px;background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+.main{background:var(--red);color:#fff}.wa{background:var(--wa);color:#fff}
+.ghost{background:transparent;color:var(--link);padding-inline:10px}
+header .ghost{color:#fff;border:1px solid #ffffff88}
+main{padding:20px 16px 90px}
+.cols{display:grid;gap:26px;align-items:start}
+section>h2{margin-bottom:12px}
+#chairs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.chair{background:var(--blue);color:#fff;border-radius:18px;padding:16px;display:grid;gap:10px}
+.chair .num{font-size:60px}.chair .who{font-weight:700;font-size:19px;overflow-wrap:anywhere}
+.chair button{width:100%;min-height:56px;font-size:18px}
+ol{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+li .num{font-size:32px;color:var(--red)}li b{overflow-wrap:anywhere}
+li small,.hint{color:var(--soft);font-size:14px}li small{display:block}
+.acts{grid-column:2;display:flex;gap:8px;flex-wrap:wrap}
+form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600}
+input{font:16px Cairo,Tahoma,sans-serif;min-height:48px;padding:8px 14px;border:1.5px solid var(--soft);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input[type=tel]{direction:ltr;text-align:right}
+.err{color:light-dark(#b01525,#ff9aa5);font-weight:600}.err:empty{display:none}
+.box{background:var(--panel);border-radius:18px;padding:18px;display:grid;gap:12px}
+.box button:not(.main):not(.wa):not(.ghost){background:var(--bg)}
+.step{display:flex;gap:14px;align-items:center}.step .num{font-size:34px;min-width:34px;text-align:center}
+#qr{background:#fff;padding:12px;border-radius:12px;width:190px;justify-self:center}#qr svg{display:block;width:100%;height:auto}
+.narrow{max-width:460px;margin:auto;display:grid;gap:18px}
+.ticket{background:var(--blue);color:#fff;border-radius:20px;text-align:center;overflow:hidden}
+.ticket>div:last-child{padding:22px 18px;display:grid;gap:8px}
+.ticket .num{font-size:120px;line-height:1}.ticket .say{font-size:22px;font-weight:700}
+.msg{background:light-dark(#d9f7cf,#174b36);border-radius:16px 4px 16px 16px;padding:12px 16px;white-space:pre-line}
+#toast{position:fixed;inset-inline:16px;bottom:16px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+#toast button{background:transparent;color:inherit;text-decoration:underline}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1 id="shop"></h1><button class="ghost" id="openSet">الإعدادات</button></div>
+  <nav role="tablist"><button role="tab" id="tabB">الحلاق</button><button role="tab" id="tabC">الزبون</button></nav>
+</div></header>
+<main class="wrap">
+
+<div id="viewS" class="narrow" hidden>
+  <h2>وجد المحل ديالك</h2>
+  <form id="fSet" class="box" novalidate>
+    <label>سمية المحل<input id="shopName" maxlength="40" autocomplete="off"></label>
+    <div><b>شحال من كرسي؟</b><div class="step"><button type="button" id="less" aria-label="نقص كرسي">−</button><span class="num" id="nCh"></span><button type="button" id="more" aria-label="زيد كرسي">+</button></div></div>
+    <p class="err" id="eSet" role="alert"></p>
+    <button class="main">سجل</button>
+  </form>
+  <button id="wipe">خوي الليستة وبدا نهار جديد</button>
+  <button id="sample">رجع ليستة التجربة</button>
+</div>
+
+<div id="viewB" class="cols">
+  <div style="display:grid;gap:26px">
+    <section><h2>الكراسي</h2><div id="chairs"></div></section>
+    <section><h2 id="hWait"></h2><ol id="list"></ol></section>
+  </div>
+  <div style="display:grid;gap:18px">
+    <form id="fAdd" class="box" novalidate>
+      <h2>زيد زبون بيدك</h2>
+      <label>السمية<input id="addName" maxlength="30" autocomplete="off"></label>
+      <label>النمرة (إلا كانت)<input id="addTel" type="tel" maxlength="20" placeholder="06 00 00 00 00" autocomplete="off"></label>
+      <p class="err" id="eAdd" role="alert"></p>
+      <button class="main">زيدو</button>
+    </form>
+    <div class="box"><h2>QR ديال المحل</h2><div id="qr"></div>
+      <p class="hint">هاد الـQR غير باش تشوف الشكل. باش يخدم من تيليفون الزبون خاص السيرفر، وهو المرحلة الجاية.</p>
+      <button id="asC">شوف شنو كيبان للزبون</button></div>
+  </div>
+</div>
+
+<div id="viewC" class="narrow" hidden>
+  <form id="fJoin" class="box" novalidate>
+    <h2>شد نوبتك</h2><p id="queueNow"></p>
+    <label>سميتك<input id="joinName" maxlength="30" autocomplete="off"></label>
+    <label>نمرة الواتساب<input id="joinTel" type="tel" maxlength="20" placeholder="06 00 00 00 00" autocomplete="off"></label>
+    <p class="err" id="eJoin" role="alert"></p>
+    <button class="main">سجلني</button>
+  </form>
+  <div id="mine" hidden style="display:grid;gap:18px">
+    <div class="ticket"><div class="pole"></div><div><span>نوبتك</span><span class="num" id="myNum"></span><span class="say" id="mySay" aria-live="polite"></span><span id="myName"></span></div></div>
+    <div id="myMsg" hidden><p class="hint">الميساج اللي وجد ليك الحلاق فالواتساب:</p><p class="msg" id="msgText"></p></div>
+    <button id="leave"></button>
+  </div>
+</div>
+<p class="hint" style="margin-top:26px">نسخة تجريبية: الزبناء الأولين غير مثال، وكلشي كيتسجل غير فهاد التيليفون.</p>
+</main>
+<div id="toast" role="status" hidden><span id="tText"></span><button id="undo">رجع</button></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='nouba-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// c: {id,num,name,tel,demo,told} ; chairs: customer or null ; wait: customers in order
+const sample=()=>{const p=(num,name)=>({id:num,num,name,tel:'',demo:true,told:false});
+  return{shop:'صالون حسن',chairs:[p(1,'يوسف'),p(2,'كريم')],wait:[p(3,'أمين'),p(4,'سعيد'),p(5,'عمر'),p(6,'مهدي')],next:7,me:null}};
+let s;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+if(!s||!Array.isArray(s.wait)||!Array.isArray(s.chairs))s=sample();
+let view=location.hash==='#zboun'?'C':'B',past=null,nCh=s.chairs.length,timer;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}};
+const toast=(t,undo)=>{$('tText').textContent=t;$('undo').hidden=!undo;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,7000)};
+const act=(fn,t)=>{past=JSON.stringify(s);fn();save();draw();if(t)toast(t,true)};
+const phone=v=>{const m=v.replace(/[\s.\-()]/g,'').match(/^(?:0|(?:\+|00)?212)([67]\d{8})$/);return m?'212'+m[1]:null};
+const left=n=>n===0?'نتا هو اللي جاي':n===1?'باقي ليك واحد':n===2?'باقي ليك جوج':n<=10?`باقي ليك ${n}`:`باقي ليك ${n} ديال الناس`;
+const text=(c,n)=>`سلام ${c.name}، هنا ${s.shop}.\nقربات نوبتك: ${left(n)}. أجي دابا.\nالنوبة ديالك: ${c.num}`;
+const add=(name,tel)=>{const c={id:s.next,num:s.next++,name,tel,demo:false,told:false};s.wait.push(c);return c};
+const find=id=>s.wait.findIndex(c=>c.id===id);
+
+function draw(){
+  $('shop').textContent=s.shop;
+  for(const v of'BCS')$('view'+v).hidden=v!==view;
+  $('tabB').setAttribute('aria-selected',view==='B');$('tabC').setAttribute('aria-selected',view==='C');
+  $('nCh').textContent=nCh;
+  const w=s.wait;
+  $('chairs').innerHTML=s.chairs.map((c,i)=>`<div class="chair"><span>كرسي ${i+1}</span>${c?`<span class="num">${c.num}</span><span class="who">${esc(c.name)}</span>`:'<span class="num">—</span><span class="who">خاوي</span>'}
+    <button class="main" data-next="${i}" ${!c&&!w.length?'disabled':''}>${c?(w.length?'سالا، اللي موراه':'سالا'):w.length?'دخل اللي جاي':'ما كاين حد'}</button></div>`).join('');
+  $('hWait').textContent=w.length?`كيتسناو: ${w.length}`:'ما كاين حد كيتسنى';
+  $('list').innerHTML=w.length?w.map((c,i)=>{
+    const near=i<=2;
+    const st=c.told?'وجدتي ليه الميساج':!c.tel&&!c.demo?'بلا نمرة، عيط ليه':i===0?'هو اللي جاي':`قدامو ${i}`;
+    const cls=c.told?'btn':'btn wa',lab=c.told?'عاود علمو':'علم الزبون';
+    const b=!near?'':c.tel?`<a class="${cls}" data-tell="${c.id}" target="_blank" rel="noopener" href="https://wa.me/${c.tel}?text=${encodeURIComponent(text(c,i))}">${lab}</a>`:c.demo?`<button class="${cls}" data-tell="${c.id}">${lab}</button>`:'';
+    return`<li><span class="num">${c.num}</span><div><b>${esc(c.name)}</b><small>${st}</small></div><div class="acts">${b}<button class="ghost" data-gone="${c.id}">ما جاش</button></div></li>`}).join('')
+    :'<li style="display:block;border:0">الزبون كيسكاني الـQR وكيبان هنا، ولا زيدو نتا بيدك.</li>';
+  // customer side
+  const i=s.me?find(s.me.id):-1,ch=s.me?s.chairs.findIndex(c=>c&&c.id===s.me.id):-1,me=i>=0?w[i]:ch>=0?s.chairs[ch]:null;
+  $('fJoin').hidden=!!s.me;$('mine').hidden=!s.me;$('mine').style.display=s.me?'grid':'none';
+  $('queueNow').textContent=w.length?`كاين دابا ${w.length} كيتسناو.`:'ما كاين حد كيتسنى دابا.';
+  if(s.me){
+    $('myNum').textContent=s.me.num;$('myName').textContent=s.me.name;
+    $('mySay').textContent=i>=0?left(i):ch>=0?`وصلات نوبتك، كرسي ${ch+1}`:'سالات نوبتك';
+    $('myMsg').hidden=!(i>=0&&me.told);if(i>=0)$('msgText').textContent=text(me,i);
+    $('leave').textContent=i>=0?'خرجني من الليستة':'شد نوبة جديدة';$('leave').hidden=ch>=0;
+  }
+}
+const go=v=>{view=v;nCh=s.chairs.length;if(v==='S'){$('shopName').value=s.shop;$('eSet').textContent=''}$('toast').hidden=true;draw();scrollTo(0,0)};
+$('tabB').onclick=()=>go('B');$('tabC').onclick=$('asC').onclick=()=>go('C');$('openSet').onclick=()=>go('S');
+$('chairs').onclick=e=>{const b=e.target.closest('[data-next]');if(!b)return;const k=+b.dataset.next;
+  act(()=>{s.chairs[k]=s.wait.shift()||null});
+  const c=s.chairs[k],near=s.wait[2];
+  toast(c?`دخل ${c.name}.${near&&!near.told?` دابا علم ${near.name}.`:''}`:`كرسي ${k+1} خوا`,true)};
+$('list').onclick=e=>{
+  const t=e.target.closest('[data-tell]'),g=e.target.closest('[data-gone]');
+  if(t){const c=s.wait[find(+t.dataset.tell)];if(!c)return;
+    const mark=()=>act(()=>{s.wait[find(c.id)].told=true},c.demo?`${c.name} غير مثال، ما تصيفط والو. جرب بنمرتك.`:'تحل الواتساب، بقا ليك غير تصيفط');
+    c.demo?mark():setTimeout(mark,60)} // let the link open before the list is redrawn
+  if(g){const k=find(+g.dataset.gone);if(k>=0){const n=s.wait[k].name;act(()=>s.wait.splice(k,1),`تحيد ${n} من الليستة`)}}
+};
+$('undo').onclick=()=>{if(past){s=JSON.parse(past);past=null;nCh=s.chairs.length;save();draw()}$('toast').hidden=true};
+const busy=tel=>tel&&[...s.wait,...s.chairs].find(c=>c&&c.tel===tel);
+$('fAdd').onsubmit=e=>{e.preventDefault();const n=$('addName').value.trim(),r=$('addTel').value.trim(),t=r?phone(r):'';
+  const d=busy(t),er=!n?'كتب السمية':t===null?'النمرة ما صحيحاش، خاصها تبدا بـ06 ولا 07':d?`هاد النمرة ديجا فالليستة، النوبة ${d.num}`:'';
+  $('eAdd').textContent=er;if(er)return;act(()=>add(n,t),`تزاد ${n}`);e.target.reset()};
+$('fJoin').onsubmit=e=>{e.preventDefault();const n=$('joinName').value.trim(),t=phone($('joinTel').value);
+  const d=busy(t),er=d?'':!n?'كتب سميتك':!t?'النمرة ما صحيحاش، خاصها تبدا بـ06 ولا 07':'';
+  $('eJoin').textContent=er;if(er)return;
+  act(()=>{const c=d||add(n,t);s.me={id:c.id,num:c.num,name:c.name}},d?'راك ديجا مسجل، ها نوبتك':'');e.target.reset();scrollTo(0,0)};
+$('leave').onclick=()=>{const k=find(s.me.id);act(()=>{if(k>=0)s.wait.splice(k,1);s.me=null},k>=0?'خرجتي من الليستة':'')};
+$('less').onclick=()=>{nCh=Math.max(1,nCh-1);$('nCh').textContent=nCh};
+$('more').onclick=()=>{nCh=Math.min(8,nCh+1);$('nCh').textContent=nCh};
+$('fSet').onsubmit=e=>{e.preventDefault();const n=$('shopName').value.trim();
+  const er=!n?'كتب سمية المحل':s.chairs.slice(nCh).some(Boolean)?'كاين زبون فالكرسي اللي بغيتي تحيد. سالي معاه هو الأول.':'';
+  $('eSet').textContent=er;if(er)return;
+  const k=nCh;act(()=>{s.shop=n;s.chairs=Array.from({length:k},(_,i)=>s.chairs[i]||null)});go('B')};
+$('wipe').onclick=()=>{act(()=>{s.wait=[];s.chairs=s.chairs.map(()=>null);s.next=1;s.me=null});go('B');toast('الليستة خاوية، نهار جديد',true)};
+$('sample').onclick=()=>{act(()=>{s=sample()});go('B');toast('رجعات ليستة التجربة',true)};
+draw();
+try{const q=qrcode(0,'M');q.addData('Nouba - nouskha dyal tajriba');q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch{$('qr').hidden=true}
+}
+</script>
+</body>
+</html>
